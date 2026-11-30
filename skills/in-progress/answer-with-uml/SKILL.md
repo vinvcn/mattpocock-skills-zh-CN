@@ -1,11 +1,11 @@
 ---
 name: answer-with-uml
-description: 用文字和 UML 图同步叙事，把复杂软件问题讲清楚。适用于模块交互、状态生命周期、领域关系、故障路径、部署拓扑，或用户要求图解、UML、PlantUML、离线 HTML 和按图局部修订时。先核对代码与语义，再选择最少视图；普通回答直接给文字和 PlantUML，需要证据文档时生成本地离线 HTML。
+description: 用文字和 UML 图同步叙事，把复杂软件问题讲清楚。适用于模块交互、状态生命周期、领域关系、故障路径、部署拓扑，或用户要求图解、UML、PlantUML、离线 HTML 和按图局部修订时。先核对代码与语义，再选择最少视图；答案包含 UML 时默认生成并在浏览器打开可视化 HTML，用户明确要求纯文本时才只给 PlantUML。
 ---
 
 # Answer with UML
 
-先回答问题，再用最少的 UML 视图支撑结论。文字解释图中的关键元素、消息和约束，图承担关系、顺序与状态，不把同一内容讲两遍。
+先回答问题，再用最少的 UML 视图支撑结论。文字解释图中的关键元素、消息和约束，图承担关系、顺序与状态，不把同一内容讲两遍。答案包含 UML 时，默认把文字与图渲染成离线 HTML 并在浏览器打开；只有用户明确要求纯文本、不要文件，或环境无法渲染时，才停在 PlantUML 代码块。
 
 ## 工作流
 
@@ -27,9 +27,9 @@ description: 用文字和 UML 图同步叙事，把复杂软件问题讲清楚�
 
 把短说明放在对应图或图组旁边，用元素 alias、消息名或步骤编号指出它解释的对象。图前只交代问题和结论，图后只补充图中无法表达的约束、证据与未知项。
 
-普通回答直接在回复中输出完整 `plantuml` fenced block，不创建文件。用户要求离线页面、代码证据或持续修订时，再按下一节生成 HTML。完成标准是读者不需要在长篇文字与整图之间自行重建联系。
+答案包含 UML 时，默认把完整草稿写入 `answer.md`，执行下一节的 `check` 和 `render`。CLI 会生成离线 HTML 并打开系统浏览器。聊天回复保留简短结论、图意和 HTML 路径，不重复整页内容。只有用户明确要求纯文本或不要文件时，才直接输出完整 `plantuml` fenced block。完成标准是浏览器已经打开可视化页面，或明确说明为何只能输出文本。
 
-### 4. 生成有证据的离线 HTML
+### 4. 生成并打开有证据的离线 HTML
 
 每个 `##` 是一个 UML panel，必须有 `{id=...}` 和一张图。实测记录、附录与纯文本说明放在开头的结论中，不另立 panel。
 
@@ -67,10 +67,12 @@ ID 以字母开头，只能含字母、数字、点和连字符。每张长期�
 ```bash
 node "<skill-dir>/scripts/uml.mjs" doctor
 node "<skill-dir>/scripts/uml.mjs" check answer.md --root .
-node "<skill-dir>/scripts/uml.mjs" render answer.md --root . --no-open
+node "<skill-dir>/scripts/uml.mjs" render answer.md --root .
 ```
 
-生成需要 Node.js 20+ 和 Java，Skill 自带固定版 PlantUML MIT JAR。最终 HTML 不需要 Java、Chrome 或网络。完成标准是 `check` 与 `render` 成功，最终回复先给文字结论和未验证项，再给 HTML 路径。
+`render` 默认打开系统浏览器。无图形环境、自动化测试或用户明确要求不打开时，才追加 `--no-open`。
+
+生成需要 Node.js 20+ 和 Java，Skill 自带固定版 PlantUML MIT JAR。最终 HTML 不需要 Java、Chrome 或网络。完成标准是 `check` 与 `render` 成功，浏览器已打开页面，最终回复再给文字结论、未验证项和 HTML 路径。
 
 ### 5. 局部修订
 

@@ -12266,15 +12266,18 @@ function normalizeSvg(input, diagramId, title = diagramId) {
     },
     exclusiveFilter: (frame) => ["script", "image", "foreignObject", "iframe", "object", "embed", "animate", "set"].includes(frame.tag)
   });
-  const ids = [...svg.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
-  for (const id of new Set(ids)) {
-    const scoped = `${diagramId}-${id}`;
-    svg = svg.replaceAll(`id="${id}"`, `id="${scoped}"`);
-    svg = svg.replaceAll(`href="#${id}"`, `href="#${scoped}"`);
-    svg = svg.replaceAll(`xlink:href="#${id}"`, `xlink:href="#${scoped}"`);
-    svg = svg.replaceAll(`url(#${id})`, `url(#${scoped})`);
-    svg = svg.replaceAll(`url(&quot;#${id}&quot;)`, `url(&quot;#${scoped}&quot;)`);
-  }
+  const ids = [...svg.matchAll(/<[A-Za-z][^>]*\sid="([^"]+)"/g)].map((m) => m[1]);
+  svg = svg.replace(/<[^>]*>/g, (tag) => {
+    for (const id of new Set(ids)) {
+      const scoped = `${diagramId}-${id}`;
+      tag = tag.replaceAll(`id="${id}"`, `id="${scoped}"`);
+      tag = tag.replaceAll(`href="#${id}"`, `href="#${scoped}"`);
+      tag = tag.replaceAll(`xlink:href="#${id}"`, `xlink:href="#${scoped}"`);
+      tag = tag.replaceAll(`url(#${id})`, `url(#${scoped})`);
+      tag = tag.replaceAll(`url(&quot;#${id}&quot;)`, `url(&quot;#${scoped})`);
+    }
+    return tag;
+  });
   svg = svg.replace(/\s([\w:.-]+)="([^"]*)"/g, (_match, name, value) => ` ${name}="${value.replace(/&amp;/g, "&")}"`);
   const diagramType = input.match(/\bdata-diagram-type="([^"]+)"/)?.[1];
   svg = svg.replace(/<svg\b[^>]*>/, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox.join(" ")}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${escape2(title)}" data-diagram-id="${escape2(diagramId)}"${diagramType ? ` data-diagram-type="${escape2(diagramType)}"` : ""}>`);
@@ -14160,6 +14163,34 @@ async function atomicWrite(path, content) {
   }
 }
 
+// src/open.js
+import { spawn as spawn2 } from "node:child_process";
+function openCommand(file, platform = process.platform) {
+  if (platform === "darwin") return { command: "open", args: [file] };
+  if (platform === "win32") return { command: "cmd", args: ["/c", "start", "", file] };
+  return { command: "xdg-open", args: [file] };
+}
+async function openFile(file, options = {}) {
+  const { command, args } = openCommand(file, options.platform);
+  const spawnImpl = options.spawnImpl || spawn2;
+  return await new Promise((resolve5) => {
+    let settled = false;
+    const finish = (value) => {
+      if (settled) return;
+      settled = true;
+      resolve5(value);
+    };
+    try {
+      const child = spawnImpl(command, args, { detached: true, stdio: "ignore" });
+      child.once("spawn", () => finish(true));
+      child.once("error", () => finish(false));
+      child.unref();
+    } catch {
+      finish(false);
+    }
+  });
+}
+
 // src/args.js
 var BOOLEAN = /* @__PURE__ */ new Set(["no-open", "stdin", "json", "help"]);
 var VALUES = /* @__PURE__ */ new Set(["output", "root", "jar", "diagram", "source"]);
@@ -14195,6 +14226,7 @@ Usage:
   uml doctor [--jar path]
   uml check <draft.md|-> [--root project-dir] [--jar path] [--json]
   uml render <draft.md|-> [--output page.html|-o page.html] [--no-open] [--root project-dir] [--jar path]
+    render \u9ED8\u8BA4\u7528\u7CFB\u7EDF\u6D4F\u89C8\u5668\u6253\u5F00\u751F\u6210\u7684 HTML\uFF0C--no-open \u53EA\u751F\u6210\u6587\u4EF6\u3002
   uml patch <page.html> --diagram <id> (--source <file>|--stdin) [--jar path]
 
 Environment:
@@ -14231,7 +14263,10 @@ async function main(argv) {
       const output = resolve4(flags.output || `.output/${base}.html`);
       const result = await renderToFile(source, output, options);
       console.log(JSON.stringify({ ok: true, output: result.output, diagrams: result.doc.diagrams.map((d2) => d2.id) }, null, 2));
-      if (!flags["no-open"]) console.log("\u9875\u9762\u5DF2\u751F\u6210\u3002\u4E3A\u907F\u514D\u610F\u5916\u542F\u52A8\u7A0B\u5E8F\uFF0C\u8BF7\u624B\u52A8\u5728\u6D4F\u89C8\u5668\u6253\u5F00\u4E0A\u8FF0\u8DEF\u5F84\u3002");
+      if (!flags["no-open"]) {
+        const opened = await openFile(result.output);
+        console.log(opened ? "\u9875\u9762\u5DF2\u751F\u6210\uFF0C\u6B63\u5728\u6D4F\u89C8\u5668\u6253\u5F00\u3002" : "\u9875\u9762\u5DF2\u751F\u6210\u3002\u65E0\u6CD5\u81EA\u52A8\u542F\u52A8\u6D4F\u89C8\u5668\uFF0C\u8BF7\u624B\u52A8\u6253\u5F00\u4E0A\u8FF0\u8DEF\u5F84\u3002");
+      }
     }
     return;
   }

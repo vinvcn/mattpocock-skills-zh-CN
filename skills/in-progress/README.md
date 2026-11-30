@@ -24,4 +24,4 @@ npx skills@latest add vinvcn/mattpocock-skills-zh-CN --skill=<name>
 
 模型和用户都可以调用。
 
-- **[answer-with-uml](./answer-with-uml/SKILL.md)** - 本仓库原创。用文字和 UML 图同步叙事，核对真实代码与 UML 语义，按需生成带证据快照的离线 HTML，并支持按图局部修订。
+- **[answer-with-uml](./answer-with-uml/SKILL.md)** - 本仓库原创。用文字和 UML 图同步叙事，核对真实代码与 UML 语义，默认生成并打开带证据快照的离线 HTML，并支持按图局部修订。
