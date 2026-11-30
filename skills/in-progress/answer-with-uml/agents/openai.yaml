@@ -1,0 +1,3 @@
+interface:
+  display_name: "Answer with UML"
+  short_description: "用文字和 UML 同步叙事，生成有证据的离线文档"
