@@ -6,7 +6,7 @@
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { cpSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { dirname, join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { SKILL_NAMES, rewriteReferences, rewriteDshCommands } from './rewrite-references.mjs'
@@ -37,7 +37,7 @@ function fail(message) {
 if (outputRoot === sourceRoot) {
   fail(`outputRoot must differ from sourceRoot (both are ${sourceRoot})`)
 }
-if (!outputRoot.includes('/dsh-plugin/')) {
+if (!outputRoot.includes(`${sep}dsh-plugin${sep}`)) {
   fail(`outputRoot must be inside a /dsh-plugin/ directory, got ${outputRoot}`)
 }
 
