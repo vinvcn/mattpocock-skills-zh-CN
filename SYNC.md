@@ -6,6 +6,11 @@
 `dsh-plugin/package.json` 并按同名 tag 打 GitHub Release，`publish-dsh-plugin.yml`
 workflow 会自动把 dsh 插件发布到 npm。
 
+`.claude-plugin/marketplace.json` 的 plugin 条目同样声明了 `version`（随上游
+`mattpocock/skills@688f28b` 引入，供按版本比较的 marketplace client 识别新版本），
+发版时与上面两处一起更新。`dsh-plugin` 的 `version:check`（`prepack` 门禁之一）
+会校验这三处一致。
+
 ## 同步记录
 
 - 2026-12-26：已同步 `mattpocock/skills@688f28b`（上游 `main`，v1.3.2 之后的 72 个提交，未发版）：新增 in-progress `software-factory`、`perfect-docs` skill；`chief-of-staff` 重写并改名为 `ea`（聚焦委托与记忆）；移除 `misc/setup-pre-commit` 与 `teach/GLOSSARY-FORMAT.md`；`code-review` 改为审查 merge-base 以来的全部变更（含未提交内容）并取消 400 词上限；`implement` 先提交再 review，并随 ticket 获取 spec；`implement-spec` 每个 ticket 使用全新的 implementer，收尾时重写 PR 正文并贴出 review 报告；`setup-matt-pocock-skills` 以限界上下文取代 monorepo 信号，GitHub frontier 查询改读 sub-issues API，GitLab 改用 `glab mr note create`；`grilling` 不再在 sub-agent 探索期间提问；`wayfinder`、`to-tickets`、`domain-modeling`、`tdd`、`handoff`、`teach`、`prototype`、`retro`、`wizard`、`improve-codebase-architecture` 及对应 docs 页面随上游刷新；`.out-of-scope/` 新增 `doc-landing-flow`、`grilling-question-metadata` 两条记录；README 安装章节新增按 commit 固定安装单个 skill。上游未发版（仍为 v1.3.2），plugin 版本无变化，dsh-plugin 无需 bump；dsh 技能数 38 → 39。采用 skill-guided content localization，由 Claude（Claude Code）执行翻译。维护 commit 待本次提交后回填。
