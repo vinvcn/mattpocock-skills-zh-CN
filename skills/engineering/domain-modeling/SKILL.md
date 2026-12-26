@@ -9,7 +9,7 @@ description: 构建并打磨项目的领域模型。适用于讨论 codebase 术
 
 ## 文件结构
 
-多数 repos 只有一个 context：
+多数 repos 只有一个[限界上下文（bounded context）](https://martinfowler.com/bliki/BoundedContext.html)，这是 DDD 意义上的说法：
 
 ```text
 /
@@ -48,6 +48,10 @@ description: 构建并打磨项目的领域模型。适用于讨论 codebase 术
 ### 打磨模糊用语
 
 当用户使用模糊或过载术语时，提出一个精确的 canonical term。"You're saying 'account' - do you mean the Customer or the User? Those are different things."
+
+### 限定泛化名词
+
+当一个泛化名词（action、event、status、type）在同一个 context 里可能指两样东西时，用拥有它的概念来**限定**它：写 **Message Action**，而不是 **Action**。跨 contexts 时保持裸名词，context 本身已经起到了**限定**作用。
 
 ### 讨论具体场景
 

@@ -74,8 +74,8 @@ Blocking 使用 tracker 的 **native** dependency relationship；这很重要，
 
 每个 ticket 都是 **HITL**（human in the loop，与能代表自己发言的人类一起处理）或 **AFK**（agent 独立驱动）。HITL ticket 只能通过 live exchange 解决；agent 绝不能替人类回答。一旦 grilling agent 自问自答，它就已经坏了。
 
-- **Research**（AFK）：阅读 documentation、third-party APIs，或 knowledge bases 等 local resources，找出某项 decision 正在等待的事实。交给调用 Skill 工具并指定 `research` 的 **subagent** 解决。当需要当前 working directory 外的知识时使用。
-- **Prototype**（HITL）：通过 cheap、rough、concrete artifact 提高讨论 fidelity，例如 outline、rough take、stub，或通过调用 Skill 工具并指定 `prototype` 写 UI/logic code。Prototype 作为 asset 链接。当核心问题是 "how should it look" 或 "how should it behave" 时使用。
+- **Research**（AFK）：阅读 documentation、third-party APIs，或 knowledge bases 等 local resources，找出某项 decision 正在等待的事实。交给调用 Skill 工具并指定 `research` 的 **subagent** 解决。它始终阻塞着某个 grilling ticket，findings 就在那个 ticket 里讨论。当需要当前 working directory 外的知识时使用。
+- **Prototype**（HITL）：调用 Skill 工具并指定 `prototype`。Prototype 作为 asset 链接。当核心问题是 "how should it look" 或 "how should it behave" 时使用。
 - **Grilling**（HITL）：Conversation。默认类型。始终调用两次 Skill 工具，分别指定 `grilling` 和 `domain-modeling`。
 - **Task**（HITL 或 AFK）：做出 _decision_ 前必须完成、但本身没有要 decide、prototype 或 research 的 manual work。例如注册服务以评估其 API、配置访问权限、移动数据以看清 shape。这是唯一会 _do_ 而不是 decide 的类型；它凭借解锁 decision 而存在，而不是交付 destination。Agent 能独立完成时采用 AFK，否则给人类精确 checklist（HITL）。工作完成后 resolved；答案记录做了什么，以及后续 tickets 依赖的事实（credentials location、new URLs、row counts 等）。
 
@@ -120,9 +120,9 @@ Out-of-scope work 永远不会 graduate；frontier 会停在 destination。只�
 用户用 map（URL 或 number）调用。Ticket 是 **optional**；没有 ticket 时，你选择下一个 decision，而不是用户选择。
 
 1. 加载 **map**：低分辨率视图，而不是每个 ticket body。
-2. 选择 ticket。用户点名就用它；否则按顺序拿第一个 frontier ticket。**Claim it**：任何工作开始前先 assign 给自己。
+2. 选择 ticket。用户点名就用它；否则按顺序拿第一个 frontier ticket；如果一个都不剩，就问用户如何把 **Not yet specified** 里的内容变成 tickets：在它清空之前，map 还不算完成。**Claim it**：任何工作开始前先 assign 给自己。
 3. 按它的 `wayfinder:<type>` label 所命名的类型 resolve 它（见 [Ticket Types](#ticket-类型)）。读 label，而不只是 body：body 从不写明类型。按需 **zoom**，只在需要时获取相关或已关闭 ticket 的完整 body；调用 `## Notes` block 提到的 skills。不确定时调用两次 Skill 工具，分别指定 `grilling` 和 `domain-modeling`。
-4. 记录 resolution：把答案作为 **resolution comment** 发布，**close** issue，并向 map 的 Decisions-so-far 追加 context pointer。
+4. 记录 resolution：把答案作为 **resolution comment** 发布，**close** issue，并在 map 的 `## Decisions so far` 标题下添加 context pointer。
 5. 添加新浮现的 tickets（create-then-wire）；把答案已经说清的 fog graduate 成 ticket，并从 **Not yet specified** 清掉每个已升级 patch，让它只作为新 ticket 存在。如果答案表明这个或其他 ticket 位于 destination 之外，将其 **rule out of scope**，而不是当作路线的一部分解决。如果这个 decision 使 map 其他部分失效，更新或删除那些 tickets。
 
 用户可能并行运行 unblocked tickets，所以要预期其他 sessions 同时编辑 tracker。

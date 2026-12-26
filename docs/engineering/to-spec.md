@@ -42,7 +42,7 @@ Spec 之所以存在，是因为 context windows 会结束。你在 [grilling](h
 这个 label 的意思是 "不再需要进一步 triage"：这份文档完整到 agent 可以据此工作。它标记的是一个 input，不是一份 work order。但轮询 `ready-for-agent` 的 [AFK](https://www.aihero.dev/ai-coding-dictionary/afk) agents 看不到这个区别。它们会尝试一次运行就构建整个 spec，而不是领取 ticket slices。这是这个 skill 上被报告最多的问题。在它改变之前，在你的 AFK agent 的 prompt 里显式排除父 spec，或者在 `/to-tickets` 运行后移除这个 label。
 
 **为什么不直接从 grilling 到 `/to-tickets`，跳过 spec？**
-通常你应该这么做。Spec 只在 multi-session 工作上才值得它的步骤。它的价值在于：tickets 是一次性的，spec 不是。每个 ticket 为一个全新的 context window 定尺寸，然后被删除或关闭，而 spec 作为记录它们背后推理的唯一地方留下来。在 single-session change 上这带不来任何东西，而且你为一个额外 synthesis 步骤付了代价，其中 [model](https://www.aihero.dev/ai-coding-dictionary/model) 可能漂移。从 grilling 直接走 `/implement`。
+通常你应该这么做。Spec 只在 multi-session 工作上才值得它的步骤。它的价值在于：tickets 是一次性的，spec 不是。每个 ticket 为一个全新的 [context window](https://www.aihero.dev/what-is-the-context-window) 定尺寸，然后被删除或关闭，而 spec 作为记录它们背后推理的唯一地方留下来。在 single-session change 上这带不来任何东西，而且你为一个额外 synthesis 步骤付了代价，其中 [model](https://www.aihero.dev/ai-coding-dictionary/model) 可能漂移。从 grilling 直接走 `/implement`。
 
 **我刚完成一张 wayfinder map。我喂给它什么？**
 给它主 map issue（`/to-spec #<map_issue>`），而不是个别的 decision tickets。[wayfinder](https://aihero.dev/skills-wayfinder) 产出的是散布在一张 map 里的 decisions，而不是 deliverables。`to-spec` 把它们折叠成一份你可以据以构建的文档。如果把 map 直接 loop 进 `/implement`，你就丢掉了这一步。

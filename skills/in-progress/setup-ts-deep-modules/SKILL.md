@@ -84,7 +84,7 @@ Layering（哪些 packages 可以依赖哪些）是另一个 concern，在 confi
 2. 临时给 `tests/example.test.ts` 加一个 deep import，例如 `import { thing } from "../lib/impl"`。再次运行 `lint:boundaries`，必须以 `tests-through-entrypoints` **fail**。
 3. Revert deep import，再运行一次，必须 **pass**。
 
-**Done when:** 已观察到 pass、deep import 时 fail、恢复后再 pass。Step 2 不失败，就先修正 wiring，不能完成任务。
+**Done when:** 已观察到 pass、deep import 时 fail、恢复后再 pass。Step 2 不失败，就先修正 wiring，不能完成任务。如果运行报告 cruised 了 0 个 modules，说明 dependency-cruiser 解析不了项目的 TypeScript 版本：`npx depcruise --info` 会显示支持的版本范围。
 
 ### 7. Document the convention
 

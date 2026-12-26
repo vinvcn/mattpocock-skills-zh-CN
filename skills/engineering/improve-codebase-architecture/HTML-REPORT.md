@@ -39,7 +39,7 @@ Repo name、date，以及紧凑 legend：solid box = module，dashed line = seam
 
 ## 候选项卡片
 
-Diagrams 承担主要信息量。Prose 要稀疏、直白，并自然使用 `/codebase-design` skill 中的 glossary terms。
+Diagrams 承担主要信息量。Prose 要稀疏、直白，并自然使用 `codebase-design` skill 中的 glossary terms。
 
 每个 candidate 是一个 `<article>`：
 
@@ -105,7 +105,7 @@ Before：把 function calls tree 渲染为 nested boxes。After：把同一棵 t
 
 ## 语气
 
-平实的语言，简洁；但 architectural nouns 和 verbs 必须来自 `/codebase-design` skill。简洁不是术语漂移的借口。
+平实的语言，简洁；但 architectural nouns 和 verbs 必须来自 `codebase-design` skill。简洁不是术语漂移的借口。
 
 **Use exactly:** module, interface, implementation, depth, deep, shallow, seam, adapter, leverage, locality.
 
@@ -120,4 +120,4 @@ Before：把 function calls tree 渲染为 nested boxes。After：把同一棵 t
 
 **Wins bullets** 要用 glossary terms 命名收益：*"locality: bugs concentrate in one module"*、*"leverage: one interface, N call sites"*、*"interface shrinks; implementation absorbs the wrappers"*。不要写 *"easier to maintain"* 或 *"cleaner code"*；这些词不在 glossary 中，不能挣到自己的位置。
 
-不要 hedging，不要 throat-clearing，不要 "it's worth noting that..."。一句话如果能变 bullet，就变 bullet。一个 bullet 如果能删，就删。一个 term 不在 `/codebase-design` glossary 中，就先找 glossary 里的词，而不是发明新词。
+不要 hedging，不要 throat-clearing，不要 "it's worth noting that..."。一句话如果能变 bullet，就变 bullet。一个 bullet 如果能删，就删。一个 term 不在 `codebase-design` glossary 中，就先找 glossary 里的词，而不是发明新词。

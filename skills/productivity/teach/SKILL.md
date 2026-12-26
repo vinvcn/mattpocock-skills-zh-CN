@@ -94,6 +94,8 @@ Lessons 应围绕用户要学习的一项 skill 来设计。Lesson 中的 knowle
 
 Knowledge 应先从 trusted resources 中获取。使用 `RESOURCES.md` 跟踪它们。Lessons 应该布满 citations，也就是指向 external resources 的 links，用来支持任何 claim。这会提高 lesson 的 trustworthiness。
 
+只引用你在本次 session 中打开过的 URL。
+
 对 acquiring knowledge 来说，difficulty 是敌人。它会消耗你理解所需的 working memory。
 
 ## Skills

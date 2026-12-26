@@ -27,4 +27,4 @@
 - **Blocking**: 顶部附近的 `Blocked by: NN, NN` 行。当它列出的每个文件都是 `resolved` 时，ticket 即为 unblocked。
 - **Frontier**: 扫描 `.scratch/<effort>/issues/` 中 open、unblocked 且 unclaimed 的文件；按编号第一个胜出。
 - **Claim**: 在任何工作开始前设置 `Status: claimed` 并保存。
-- **Resolve**: 把答案追加到 `## Answer` heading 下，设置 `Status: resolved`，然后向 `map.md` 中 map 的 Decisions-so-far 追加 context pointer（gist + link）。
+- **Resolve**: 把答案追加到 `## Answer` heading 下，设置 `Status: resolved`，然后在 `map.md` 中 map 的 `## Decisions so far` 标题下添加 context pointer（gist + link）。

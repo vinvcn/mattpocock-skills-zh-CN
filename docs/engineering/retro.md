@@ -44,7 +44,7 @@
 
 **我的 session 很长。现在跑，还是开个新的？**
 
-默认它审查当前这场 session。这是最好的情形，因为那些挣扎还在 context window 里。如果 session 已经移出了 [smart zone](https://www.aihero.dev/ai-coding-dictionary/smart-zone)，就 [clear](https://www.aihero.dev/ai-coding-dictionary/clearing) 掉，让一个全新的 `/retro` 指向 session logs 里的上一场 session。
+默认它审查当前这场 session。这是最好的情形，因为那些挣扎还在 [context window](https://www.aihero.dev/what-is-the-context-window) 里。如果 session 已经移出了 [smart zone](https://www.aihero.dev/ai-coding-dictionary/smart-zone)，就 [clear](https://www.aihero.dev/ai-coding-dictionary/clearing) 掉，让一个全新的 `/retro` 指向 session logs 里的上一场 session。
 
 **Agent 不断犯同一个错误。我应该往 `CLAUDE.md` 里加一行吗？**
 

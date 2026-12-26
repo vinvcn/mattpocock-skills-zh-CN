@@ -26,7 +26,7 @@
 
 在一个 round 内部，每个问题都有一个固定的格式：编号并在 `❓` 后面加上标题，然后是正文，再然后 agent 的推荐答案单独位于一行 `➡️` 上。这个格式让你可以按编号回答一个 round（「1 同意，2 第二个选项，3 不同意，理由如下」），而不是把问题逐字复述回去。这个格式有一个已知的问题。推荐有时会*反对*问题原本的措辞，所以同意推荐等于对问题回答「不同意」。当这种情况发生时，就回答推荐，并说明这一点。
 
-设计的另一半是 facts 与 decisions 之间的分野。Facts 是 skill 自己的职责。当一条 frontier 问题需要某些 [environment](https://www.aihero.dev/ai-coding-dictionary/environment) 能落实的东西时，agent 会派一个 [sub-agent](https://www.aihero.dev/ai-coding-dictionary/subagent) 去查明，而不是问你。round 不会为这项 research 等待；只有依赖它的问题才会等待。Decisions 是你的，agent 必须为它们等待。一个运行 `grilling` 却回答自己 decisions 的 agent 是破坏了 skill。session 在 frontier 为空时结束。然后 agent 会等你确认已达成了共同理解，才会对你同意的东西采取行动。
+设计的另一半是 facts 与 decisions 之间的分野。Facts 是 skill 自己的职责。当一条 frontier 问题需要某些 [environment](https://www.aihero.dev/ai-coding-dictionary/environment) 能落实的东西时，agent 会派一个 [sub-agent](https://www.aihero.dev/ai-coding-dictionary/subagent) 去查明，而不是问你。Decisions 是你的，agent 必须为它们等待。一个运行 `grilling` 却回答自己 decisions 的 agent 是破坏了 skill。session 在 frontier 为空时结束。然后 agent 会等你确认已达成了共同理解，才会对你同意的东西采取行动。
 
 frontier 有一个局限。agent 靠判断来选取它，而不是从一张图计算出来。所以它可能把两个问题放进同一个 round，之后才发现其中一个答案本应改变另一个。唯一的防护是告诉它。这会在下一个 round 重新打开受影响的 branch。
 
@@ -78,7 +78,6 @@ When grilling, ask one question at a time.
 - 一个 round 里没有任何问题需要该 round 中另一个问题先被回答。
 - 后面的 rounds 会问第一个 round 问不出来的东西。
 - 它会去查 facts（读取 files、派一个 sub-agent），而不是问你某件它本来就能查明白的事。
-- 后台运行的 research 不会拖住 round；只有依赖它的那些问题才会等待。
 - 它在最后停下来，请你确认理解已经共享，而不是开始工作。
 - 问题数量保持在高位，而 round 数量保持在低位。
 

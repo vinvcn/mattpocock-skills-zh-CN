@@ -29,7 +29,7 @@
 2. 用 [tdd](https://aihero.dev/skills-tdd) 构建它的 ticket，一次一个 red-green 切片，
 3. 报告完成之前，把 integration branch 的 tip 合并进自己的 branch，这样落地它就是一次 fast-forward。
 
-到底开不开 pull request，由 tracker 决定。如果你的 tracker 通过 PR 关闭工作，或者你主动要一个，那么 skill 会在第一次 merge 之后打开一个 draft PR，并在最后把它标记为 ready。否则这次运行就停在 integration branch 上，每个 ticket 都按你的 tracker 关闭工作的方式被 resolve，这在对一个本地 markdown tracker 的工作中完全可以离线完成。
+到底开不开 pull request，由 tracker 决定。如果你的 tracker 通过 PR 关闭工作，或者你主动要一个，那么 skill 会在第一次 merge 之后打开一个 draft PR。在最后它会重写 PR 正文，把 code review 的报告作为评论贴到 PR 上，并把它标记为 ready。否则这次运行就停在 integration branch 上，每个 ticket 都按你的 tracker 关闭工作的方式被 resolve，这在对一个本地 markdown tracker 的工作中完全可以离线完成。
 
 Implementers 通过 [context pointers](https://www.aihero.dev/ai-coding-dictionary/context-pointer)（spec、ticket、共享的探索笔记、更早的 commits）与 orchestrator 沟通，而不是粘贴摘要。这让每个 subagent 的 prompt 保持很小，也让 orchestrator 的 window 留出空间给那张图。
 

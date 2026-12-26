@@ -35,7 +35,7 @@
 | `assets/*` | 可复用的组件（首先是一份共享的 stylesheet），好让课程看起来像同一门课 |
 | `NOTES.md` | 你声明的教学偏好 |
 
-关于这份列表有两条说明。一份 glossary 适合大多数主题，但这个 skill 附带了一份 `SKILL.md` 不再链接到的 `GLOSSARY-FORMAT.md`，所以只有你开口要才会得到一份（[issue #559](https://github.com/mattpocock/skills/issues/559)）。所有这些都落进你运行 `/teach` 的那个目录里。
+所有这些都落进你运行 `/teach` 的那个目录里。
 
 ## 存储强度，而非流利度
 

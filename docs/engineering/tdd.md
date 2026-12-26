@@ -30,7 +30,7 @@
 
 **Red-green.** 先写 failing test，然后只写足够通过它的代码。不要为下下个 test 写代码。没有 refactor 阶段。这个 skill 在 2026 年 6 月移除了它，因为 agents 几乎从不执行它，也因为 review 和 implementation 作为分开的 sessions 工作得更好。Refactoring 属于 [code-review](https://aihero.dev/skills-code-review)。
 
-**Vertical slice.** 在一个 seam 上写一个 test，然后是最小实现，然后重复。第一个 cycle 是一颗 **tracer bullet**，证明一条单一路径 end-to-end 可用。反面是 horizontal slicing：先写所有 tests，再写所有代码。批量写出的 tests 验证*想象中的* behavior。它们检查事物的形状而不是用户做什么，并且在你理解 implementation 之前就把你绑在一个 test 结构上。
+**Vertical slice.** 在一个 seam 上写一个 test，然后是最小实现，然后重复。第一个 cycle 是一颗 **[tracer bullet](https://www.aihero.dev/tracer-bullets)**，证明一条单一路径 end-to-end 可用。反面是 horizontal slicing：先写所有 tests，再写所有代码。批量写出的 tests 验证*想象中的* behavior。它们检查事物的形状而不是用户做什么，并且在你理解 implementation 之前就把你绑在一个 test 结构上。
 
 **Pre-agreed seam.** 一个 seam 是你观察 behavior 而不深入内部的 public boundary。这条规则没有例外：不在未确认的 seam 上写 test。在完整 chain 中，seams 更早就被商定，在 [to-spec](https://aihero.dev/skills-to-spec) 期间："`/tdd` 被要求只在 pre-agreed test seams 上工作，`/code-review` 检查只用了已商定的 test seams。" 单独调用时，`tdd` 直接问你。
 

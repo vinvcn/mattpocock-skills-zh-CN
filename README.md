@@ -160,6 +160,14 @@ npx skills@latest add vinvcn/mattpocock-skills-zh-CN -a <agent>  # cursor, openc
 
 安装器询问要取哪些 skills 时，确保包含 `setup-matt-pocock-skills`。更新：运行 `npx skills@latest update`，并重新运行 `add` 以获取新增的 skills。
 
+要按某个 commit 时的原样安装单个 skill，固定安装器版本并使用完整的 SHA：
+
+```bash
+npx skills@1.10.1 add https://github.com/vinvcn/mattpocock-skills-zh-CN/tree/<full-sha>/skills/engineering/domain-modeling --copy
+```
+
+`skills-lock.json` 会记录它来自哪个 commit。
+
 </details>
 
 #### 2. 运行 `/setup-matt-pocock-skills`
@@ -337,4 +345,3 @@ AI 时代也是一样。你和 agent 之间存在沟通缺口。修复方式是�
 - **[git-guardrails-claude-code](./skills/misc/git-guardrails-claude-code/SKILL.md)** - 设置 Claude Code hooks，在危险 git 命令（push、reset --hard、clean 等）执行前阻止它们。
 - **[migrate-to-shoehorn](./skills/misc/migrate-to-shoehorn/SKILL.md)** - 将测试文件中的 `as` 类型断言迁移到 @total-typescript/shoehorn。
 - **[scaffold-exercises](./skills/misc/scaffold-exercises/SKILL.md)** - 创建包含 sections、problems、solutions 和 explainers 的练习目录结构。
-- **[setup-pre-commit](./skills/misc/setup-pre-commit/SKILL.md)** - 设置 Husky pre-commit hooks，集成 lint-staged、Prettier、type checking 和 tests。

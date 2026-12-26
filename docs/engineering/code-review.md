@@ -1,6 +1,6 @@
 ## 它做什么
 
-`code-review` 沿两条轴线 review `HEAD` 与你点名的一个固定点（一个 commit、一个 branch、一个 tag、`main`、`HEAD~5`）之间的 diff。**Standards** 问的是代码是否符合本仓库写代码的方式。**Spec** 问的是代码是否做了来源 issue 或 [spec](https://www.aihero.dev/ai-coding-dictionary/spec) 所要求的事。每条轴线都在各自的 [sub-agent](https://www.aihero.dev/ai-coding-dictionary/subagent) 中运行，这样谁也不会看到对方的推理。
+`code-review` 沿两条轴线 review 你的 working tree 与你点名的一个固定点（一个 commit、一个 branch、一个 tag、`main`、`HEAD~5`）之间的 diff。**Standards** 问的是代码是否符合本仓库写代码的方式。**Spec** 问的是代码是否做了来源 issue 或 [spec](https://www.aihero.dev/ai-coding-dictionary/spec) 所要求的事。每条轴线都在各自的 [sub-agent](https://www.aihero.dev/ai-coding-dictionary/subagent) 中运行，这样谁也不会看到对方的推理。
 
 这个 skill 从不合并、也从不重新排序这两条轴线。报告以*每条轴线*的最严重问题收尾，并拒绝在它们之间点名一个单独的赢家。一个变更可能通过一条轴线却在另一条上失败。一段遵循了每一条约定、却实现了错误东西的代码通过 Standards 却败给 Spec。一段完全按 [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket) 要求去做、却破坏了仓库约定的代码则相反。一个混合的裁决会让通过的那条轴线掩盖失败的那条。
 
@@ -54,7 +54,7 @@ Spec 轴线需要一份 spec 存在且可找到。它按这个顺序查找：
 - **Plugin marketplace 安装。**每个 skill 都获得一个 `mattpocock-skills:` 前缀，内置的那个在非限定名字下就变得难以够到。
 - **普通 skills 安装。**本地文件会赢，这个 skill 遮蔽内置的。
 
-一个答案是彻底移除 Claude Code 的内置 skills。这能节省大量 [context](https://www.aihero.dev/ai-coding-dictionary/context)，而且冲突不再要紧。遮蔽本身按理说是 Claude Code [harness](https://www.aihero.dev/ai-coding-dictionary/harness) 的一个 bug（skill 作者本应可以随心所欲地给 skill 起名），所以另一个答案是重命名本地副本。`npx skills update` 会撤销对 frontmatter 的编辑或对目录的重命名。用户报告的可持久 workaround 是把 skill fork 到一个新名字，并把 `code-review` 从受管集合中剔除。记下你 fork 自哪个 commit，以便你能手动重新同步。
+推荐的答案是关掉 Claude Code 的内置 skills：在 `~/.claude/settings.json` 中设置 `"disableBundledSkills": true`。这能节省大量 [context](https://www.aihero.dev/ai-coding-dictionary/context)，冲突不再要紧，而且按名字调用 `code-review` 的 skills（[implement](https://aihero.dev/skills-implement)、[implement-spec](https://aihero.dev/skills-implement-spec)）能找到这一个。遮蔽本身按理说是 Claude Code [harness](https://www.aihero.dev/ai-coding-dictionary/harness) 的一个 bug（skill 作者本应可以随心所欲地给 skill 起名），所以另一个答案是重命名本地副本。`npx skills update` 会撤销对 frontmatter 的编辑或对目录的重命名。用户报告的可持久 workaround 是把 skill fork 到一个新名字，并把 `code-review` 从受管集合中剔除。记下你 fork 自哪个 commit，以便你能手动重新同步。
 
 **它的 sub-agents 一直再次调用 `/code-review`，然后生成更多 agents。**
 
@@ -78,7 +78,7 @@ Spec 轴线需要一份 spec 存在且可找到。它按这个顺序查找：
 
 **它会 review 我未提交的工作吗？**
 
-不会。它 diff `<fixed-point>...HEAD`。三点式从 merge-base 度量，排除了 staged 和 working-tree 变更。如果 `implement` 没有做 interim commit，那么 review 看不到即将进入下一次 commit 的那份工作。先 commit，再 review，然后 amend 或追加一个 fixup。
+会。它审查从你点名固定点的 merge-base 以来的所有内容：commits、staged 和 unstaged 的变更，以及 git 不忽略的新文件。你 working tree 里无关的编辑也会被审查，所以先把它们 stash 起来。
 
 ## 它正常工作的标志
 

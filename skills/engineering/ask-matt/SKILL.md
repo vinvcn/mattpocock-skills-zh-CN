@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 在断言某个 skill 做什么、或建议跳过某个步骤之前，先读那个 skill 的 SKILL.md：这里的摘要只用于定向。
 
-**Flow** 是穿过 skills 的一条路径。大多数路径沿着一条 **main flow** 前进，两个 **on-ramps** 会并入它。其他内容要么是 standalone，要么是在下层运行的 vocabulary layer。
+**Flow** 是穿过 skills 的一条路径。大多数路径沿着一条 **main flow** 前进，三个 **on-ramps** 会并入它。其他内容要么是 standalone，要么是在下层运行的 vocabulary layer。
 
 ## 主流程：idea -> ship
 
@@ -23,7 +23,7 @@ disable-model-invocation: true
    - **`/handoff`** 把学到的内容带回来，并在原始 idea thread 中引用它。
 3. **分支 - 这是 multi-session build 吗？**
    - **是** -> **`/to-spec`**（把 thread 变成 spec），再用 **`/to-tickets`** 拆成 tracer-bullet tickets，每个 ticket 声明 **blocking edges**。然后从以下两种方式中选一种来推进这些 tickets：
-     - 逐 ticket 运行 **`/implement`**，并在 tickets 之间用 **`/clear`** 清空 context。Local tracker 在 `.scratch/<feature>/issues/` 下每 ticket 一个文件，手动按 blockers-first 处理；真实 tracker 用 native blocking links，因此 blockers 已完成的 ticket 都可领取。每个 ticket 都是自包含的，因此最后一个 ticket 的 context 可以丢弃。
+     - 逐 ticket 运行 **`/implement`**，并在 tickets 之间用 **`/clear`** 清空 context。Local tracker 在 `.scratch/<feature>/issues/` 下每 ticket 一个文件，手动按 blockers-first 处理；真实 tracker 用 native blocking links，因此 blockers 已完成的 ticket 都可领取。每次运行只需要它对应的 ticket 和 spec，因此最后一个 ticket 的 context 可以丢弃。
      - 用 **`/implement-spec`** 一次运行实现整份 spec。它把 tickets 读作 **task graph**，在 ready **frontier** 上并行运行 implementer subagents，并把全部成果落到一条 **integration branch** 上。当你更想编排这次 build、而不是亲自逐个驱动 ticket 时，就选它。
    - **否** -> 在当前 context window 里直接运行 **`/implement`**。
 
@@ -35,7 +35,7 @@ disable-model-invocation: true
 
 ### Context 卫生
 
-步骤 1 到 `/to-tickets` 要留在 **同一个未中断的 context window** 中；不要 compact 或 clear，这样 grilling、spec 和 tickets 才能建立在同一组思考之上。之后每个 `/implement` 都从 fresh session 开始，只基于对应 ticket 工作。在 clear 之前，在被回看的那个 session 里运行 `/retro`；clear 之后，改为让它读取该 session 的 log。
+步骤 1 到 `/to-tickets` 要留在 **同一个未中断的 context window** 中；不要 compact 或 clear，这样 grilling、spec 和 tickets 才能建立在同一组思考之上。之后每个 `/implement` 都从 fresh session 开始，只基于对应的 ticket 及其 spec 工作。在 clear 之前，在被回看的那个 session 里运行 `/retro`；clear 之后，改为让它读取该 session 的 log。
 
 限制来自 **[smart zone](https://www.aihero.dev/ai-coding-dictionary/smart-zone)**：在该窗口（最新模型大约 150k tokens）内，模型还能保持敏锐推理。如果 session 在 `/to-tickets` 前接近这个区间，不要硬撑降级状态；在最近的 phase boundary 用 `/compact`，然后继续（见「Phase 边界」）。
 

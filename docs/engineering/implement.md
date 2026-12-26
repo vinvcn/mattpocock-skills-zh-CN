@@ -32,13 +32,13 @@
 
 一次运行有五个步骤，按顺序：
 
-1. 读取 ticket 或 spec，厘清 seams。
+1. 读取 ticket 及其 spec（如果有的话），厘清 seams。
 2. 在预先认可的 seams 上驱动 [tdd](https://aihero.dev/skills-tdd)，一次一个 red-green 切片。
 3. 频繁 typecheck，边走边运行单个测试文件。
 4. 最后把完整测试套件跑一遍。
 5. 运行 [code-review](https://aihero.dev/skills-code-review)，然后提交到当前 branch。
 
-一次运行覆盖一个 ticket。[to-tickets](https://aihero.dev/skills-to-tickets) 产出的 tickets 是 tracer-bullet 垂直切片，大小按装进一个全新的 [context window](https://www.aihero.dev/ai-coding-dictionary/context-window) 来定，所以预期的节奏是：清空 context、implement 一个 ticket、提交、再清空。每个 ticket 都是自包含的，所以你可以丢弃上一个 ticket 的 context。
+一次运行覆盖一个 ticket。[to-tickets](https://aihero.dev/skills-to-tickets) 产出的 tickets 是 tracer-bullet 垂直切片，大小按装进一个全新的 [context window](https://www.aihero.dev/ai-coding-dictionary/context-window) 来定，所以预期的节奏是：清空 context、implement 一个 ticket、提交、再清空。每次运行只需要它的 ticket 和 spec，所以你可以丢弃上一个 ticket 的 context。
 
 ## 预先认可的 seams
 
@@ -60,11 +60,9 @@
 
 不是内建的。它直接提交到当前 branch。有几个人觉得这太急切，因为代码在他们还来不及验证它能工作之前就落地了。没有任何配置 flag，也没有 PR 模式。人们会在调用里覆盖它（"commit 到一个 branch 并开一个 PR"），或者通过编辑他们本地的那份 skill 副本来覆盖。而当 agent 真的去写 PR 时，[pr](https://aihero.dev/skills-pr) 会塑造它的正文。
 
-**`code-review` 说它看不到我的变更。**
+**我可以不让 review 在这次运行里进行吗？**
 
-`code-review` 审查 `git diff <fixed-point>...HEAD`，那排除了 staged 和 working-tree 的变更。`implement` 在提交之前运行它，所以除非已经存在一个中间 commit，否则那个 diff 里就没有任何东西可审查。多人报告过这一点，而且双方都未修复。先 commit，再对着你分支出去的那个点做 review。
-
-另外，有些人完全不想要运行内的 review，因为一个审查自己刚写的代码的 agent 会偏向自己的方案。在一个全新的 session 里对着一个 fixed point 运行 [code-review](https://aihero.dev/skills-code-review) 是一种有效的替代方案。同样的偏见正是那个 skill 把它的两个轴线放在独立的 sub-agents 里运行的原因。
+可以。有些人完全不想要运行内的 review，因为一个审查自己刚写的代码的 agent 会偏向自己的方案。在一个全新的 session 里对着一个 fixed point 运行 [code-review](https://aihero.dev/skills-code-review) 是一种有效的替代方案。同样的偏见正是那个 skill 把它的两个轴线放在独立的 sub-agents 里运行的原因。
 
 **一个 ticket 烧掉了 150k tokens。我用错了吗？**
 
@@ -72,7 +70,7 @@
 
 **在一个全新 session 里跑 `/implement #2`，却处理了完全无关的东西。**
 
-agent 把 `#2` 解析成了 context 里的另一个编号列表，比如一个 todo 文件或一个 checklist，而不是配置好的 tracker。`implement` 现在会先从 issue tracker fetch 传入的 reference，开始之前复述它的标题，并在引用有歧义时发问。检查那个标题是否匹配你指的那个 ticket；传入 issue URL 或 `owner/repo#2` 则能彻底消除歧义。
+agent 把 `#2` 解析成了 context 里的另一个编号列表，比如一个 todo 文件或一个 checklist，而不是配置好的 tracker。`implement` 现在会先从 issue tracker fetch 传入的 reference（以及它的 spec，如果有的话），开始之前复述该 ticket 的标题，并在引用有歧义时发问。检查那个标题是否匹配你指的那个 ticket；传入 issue URL 或 `owner/repo#2` 则能彻底消除歧义。
 
 ## 它正常工作的标志
 
