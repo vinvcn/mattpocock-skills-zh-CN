@@ -152,6 +152,21 @@ gemini skills install https://github.com/vinvcn/mattpocock-skills-zh-CN.git --pa
 </details>
 
 <details>
+<summary><strong>WorkBuddy</strong>（手动导入）</summary>
+
+如果提示 `[SKILLS_INVALID_AGENTS] Invalid agents: workbuddy`，说明当前安装器不识别 `-a workbuddy`。可以直接在 WorkBuddy 中导入本地技能包。
+
+1. 下载并解压本仓库，或使用已有的本地副本。
+2. 选中一个完整的技能目录，例如 [`skills/engineering/tdd/`](./skills/engineering/tdd/)，按客户端支持的格式打包。保留 `SKILL.md`、参考文档和配套脚本等全部文件。
+3. 打开 WorkBuddy 的「技能」页面，选择「添加技能」→「上传技能」，选中本地技能包。按提示完成检测后，确认技能已启用。
+
+首次安装时，请按相同步骤将 `skills/engineering/setup-matt-pocock-skills/` 单独打包并导入，以便在下一步配置项目。
+
+详见 [WorkBuddy 安装技能说明](https://www.workbuddy.ai/docs/zh/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills)和[安装器支持列表](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)。
+
+</details>
+
+<details>
 <summary><strong>其他任何 agent，或想要可编辑文件</strong>（手动更新）</summary>
 
 ```bash
