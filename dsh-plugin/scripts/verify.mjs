@@ -17,7 +17,7 @@ import {
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url))
 const PLUGIN_DIR = dirname(SCRIPT_DIR)
 
-const EXPECTED_SKILLS = 38
+const EXPECTED_SKILLS = 39
 const FORBIDDEN_DIRS = ['deprecated', 'translate-skill']
 
 /**

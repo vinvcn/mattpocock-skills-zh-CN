@@ -20,13 +20,14 @@ export const DSH_COMMAND_REPLACEMENTS = new Map([
 ])
 
 /** Characters that, immediately before a `/`, mean the slash is part of a path. */
-const BEFORE_BLOCKED = 'A-Za-z0-9_/.-'
+const BEFORE_BLOCKED = 'A-Za-z0-9_/}.-'
 
 /** Characters that, immediately after a skill name, mean the match is a path segment. */
 const AFTER_BLOCKED = 'A-Za-z0-9_/-'
 
-/** The 38 locales skill names, sorted. */
+/** The 39 localized skill names, sorted. */
 export const SKILL_NAMES = [
+  'answer-with-uml',
   'ask-matt',
   'chief-of-staff',
   'claude-handoff',

@@ -56,6 +56,12 @@ test('j) leaves relative markdown links unchanged', () => {
   )
 })
 
+test('rewrites /answer-with-uml but preserves paths after shell parameter expansions', () => {
+  const path = '${TMPDIR:-/tmp}/answer-with-uml.XXXXXX'
+  assert.equal(rewriteReferences(`/answer-with-uml ${path}`), `/zh-answer-with-uml ${path}`)
+  assert.deepEqual(findUnrewrittenReferences(path), [])
+})
+
 test('k) findUnrewrittenReferences distinguishes prefixed and unprefixed', () => {
   assert.deepEqual(findUnrewrittenReferences('运行 `/zh-tdd` 吧'), [])
   assert.deepEqual(findUnrewrittenReferences('运行 `/tdd` 吧'), ['/tdd'])
