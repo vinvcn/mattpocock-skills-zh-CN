@@ -37,6 +37,8 @@ dsh plugin --profile web add @vinvcn/dsh-mattpocock-skills-zh
 
 ## 关于这个中文版
 
+本仓库独立发版。Claude Code 插件、Marketplace 中的插件条目和 dsh 的 npm 包共用一个版本号。对应的上游版本与提交见[同步记录和版本管理规则](./SYNC.md)。
+
 文档和技能说明已翻译；目录名、技能名、命令、代码块、路径和工具标识保持不变，以免破坏安装和运行行为。
 
 中文版本不只是为了阅读方便。对中文母语用户来说，中文说明能减少概念转换成本；对以中文为主要交互语言或中文语料优化的模型来说，中文 prompt 和 skill instructions 也更容易贴合中文上下文，减少中英混杂带来的歧义。

@@ -2,14 +2,39 @@
 
 `mattpocock/skills@688f28b`（上游 `main`，未发版，最新 release 仍为 v1.3.2）于 2026-12-26
 
-提醒：每次同步上游导致 `.claude-plugin/plugin.json` 版本变化时，要同步 bump
-`dsh-plugin/package.json` 并按同名 tag 打 GitHub Release，`publish-dsh-plugin.yml`
-workflow 会自动把 dsh 插件发布到 npm。
+## 版本管理
 
-`.claude-plugin/marketplace.json` 的 plugin 条目同样声明了 `version`（随上游
-`mattpocock/skills@688f28b` 引入，供按版本比较的 marketplace client 识别新版本），
-发版时与上面两处一起更新。`dsh-plugin` 的 `version:check`（`prepack` 门禁之一）
-会校验这三处一致。
+上游版本和提交号用来追溯同步来源。本仓库独立发版，Claude Code 插件、Marketplace 中的插件条目和 dsh 的 npm 包共用一个发行版本号。
+
+- **同步上游时**，更新本文的同步记录。准备正式发版时才升级发行版本。仅修复本仓库的问题无需新增上游同步记录。
+- **发布中文版时**，三处版本号一起递增。即使只修复 dsh 或中文翻译，也要使用新版本号。[npm 已发布的版本不能覆盖或复用](https://docs.npmjs.com/cli/v11/commands/npm-publish/#description)。
+
+例如，上游仍为 `1.3.2` 时，本仓库可以从 `1.3.3` 升到 `1.3.4`。之后同步上游 `1.3.3` 时，保留本仓库的 `1.3.4`，下次发布补丁用 `1.3.5`。
+
+### 统一升级版本号
+
+在仓库根目录运行下列命令之一。每个示例都从 `1.3.3` 开始。
+
+| 变更 | 命令 | 新版本 |
+| --- | --- | --- |
+| 修复问题或改进译文 | `node scripts/bump-version.mjs patch` | `1.3.4` |
+| 新增向后兼容的功能 | `node scripts/bump-version.mjs minor` | `1.4.0` |
+| 引入不兼容的变更 | `node scripts/bump-version.mjs major` | `2.0.0` |
+| 指定更高的正式版本 | `node scripts/bump-version.mjs 1.5.0` | `1.5.0` |
+
+在命令末尾加 `--dry-run` 可以预览。脚本会更新四个文件中的五个字段。
+
+- `.claude-plugin/plugin.json` 和 `dsh-plugin/package.json` 的 `version`
+- `.claude-plugin/marketplace.json` 的 `plugins[0].version`
+- `dsh-plugin/package-lock.json` 的 `version` 和 `packages[""].version`
+
+若现有版本不一致，脚本会在写入前停止。请核对上次发布的版本并修正差异，再重新运行脚本。脚本只修改文件，不会提交、打标签或发布。
+
+### 验证与发布
+
+1. 运行 `npm --prefix dsh-plugin run version:check` 校验三处发行版本，再运行 `claude plugin validate . --strict` 检查插件清单。
+2. 检查差异，将四个文件一起提交。按 `v<发行版本>` 创建 GitHub Release，例如 `v1.3.4`。
+3. 发布 Release 后，[发布工作流](./.github/workflows/publish-dsh-plugin.yml) 会核对标签与 npm 包版本，并在打包前运行版本校验、构建、测试和验证。全部通过后自动发布到 npm。
 
 ## 同步记录
 
