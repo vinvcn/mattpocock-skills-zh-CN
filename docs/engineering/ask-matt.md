@@ -11,6 +11,7 @@
 | 你的处境 | router 返回什么 |
 | --- | --- |
 | 你有一个 idea，却不知从何开始 | Main flow 的头部，以及这个 build 是否小到可以跳过 spec |
+| 你想画出一次请求经过的模块，弄清失败后由谁重试 | [answer-with-uml](./answer-with-uml.md) 根据代码画时序图，标明已核实的调用和待验证的分支 |
 | Bugs 和 requests 从别人那里到来 | [triage](https://aihero.dev/skills-triage) 的 on-ramp，以及为什么你自己生成的 [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) 不属于它 |
 | 两个 skills 看起来可以互换 | 两者之间的分界线，而它通常是一个具体的 test，而非口味问题。[grill-me](https://aihero.dev/skills-grill-me) 和 [grill-with-docs](https://aihero.dev/skills-grill-with-docs) 取决于你是否身处工作目录中；[grill-with-docs](https://aihero.dev/skills-grill-with-docs) 和 [wayfinder](https://aihero.dev/skills-wayfinder) 则取决于这份 effort 是否装得进一次 session |
 | 一场漫长的 session，以及一个关于 [context](https://www.aihero.dev/ai-coding-dictionary/context) 的决策 | 在某个 phase 边界上，对五个选项的排好序的树 |

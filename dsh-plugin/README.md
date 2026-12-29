@@ -2,9 +2,11 @@
 
 ## 这是什么
 
-本插件包把 `mattpocock-skills-zh-CN` 仓库的 38 个可用技能，打包为 DeepSeek Harness（dsh）插件。
+本插件包把 `mattpocock-skills-zh-CN` 仓库的 39 个可用技能，打包为 DeepSeek Harness（dsh）插件。
 
 技能以 `zh-<name>` 命名，并以 `/zh-<name>` 调用，例如 `/zh-grilling`。
+
+本地构建的插件包含轻量版 `/zh-answer-with-uml`。默认在对话中给出 PlantUML 图源。需要离线 HTML 时，另行配置本机渲染工具 `UML_CLI`。
 
 ## 30 秒安装
 
@@ -93,4 +95,4 @@ dsh plugin --profile web add @vinvcn/dsh-mattpocock-skills-zh
 
 `in-progress` 技能仍为 beta。
 
-当前共 38 个技能。
+当前共 39 个技能。

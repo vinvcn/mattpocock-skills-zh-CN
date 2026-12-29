@@ -1,0 +1,3 @@
+interface:
+  display_name: "Answer with UML 轻量版"
+  short_description: "一轮确认后给出 PlantUML 图源，可选用本机渲染器生成离线图文"

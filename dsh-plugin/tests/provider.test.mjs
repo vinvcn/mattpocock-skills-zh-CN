@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -24,10 +25,10 @@ test('createProvider returns a named provider whose list and get are thenable', 
   assert.equal(typeof provider.get({}).then, 'function')
 })
 
-test('list resolves to 38 well-formed zh- candidates owned by the provider', async () => {
+test('list resolves to 39 well-formed zh- candidates owned by the provider', async () => {
   const candidates = await m.createProvider().list({})
-  assert.equal(candidates.length, 38)
-  assert.equal(new Set(candidates.map((candidate) => candidate.name)).size, 38)
+  assert.equal(candidates.length, 39)
+  assert.equal(new Set(candidates.map((candidate) => candidate.name)).size, 39)
   for (const candidate of candidates) {
     assert.equal(candidate.provider, PROVIDER_NAME)
     assert.equal(candidate.source, 'bundled')
@@ -53,6 +54,28 @@ test('zh-research is both model- and user-invocable', async () => {
   assert.deepEqual(research.invocation, { modelInvocable: true, userInvocable: true })
 })
 
+test('zh-ask-matt recommends the lightweight UML skill', async () => {
+  const provider = m.createProvider()
+  const candidates = await provider.list({})
+  const router = await provider.get(candidates.find((entry) => entry.name === 'zh-ask-matt'), {})
+  assert.match(router.content, /`\/zh-answer-with-uml`/)
+})
+
+test('zh-answer-with-uml ships only instructions and agent metadata', async () => {
+  const provider = m.createProvider()
+  const candidates = await provider.list({})
+  const uml = candidates.find((entry) => entry.name === 'zh-answer-with-uml')
+  assert.ok(uml)
+  assert.deepEqual(uml.invocation, { modelInvocable: true, userInvocable: true })
+  const skill = await provider.get(uml, {})
+  assert.equal(skill.name, 'zh-answer-with-uml')
+  const files = await readdir(skill.resourceBase.path, { recursive: true })
+  assert.deepEqual(files.sort(), [
+    'FOLLOW-UP.md', 'NARRATIVE.md', 'PLANTUML.md', 'RENDER.md', 'REVISE.md',
+    'SKILL.md', 'UML-SEMANTICS.md', 'agents', join('agents', 'openai.yaml'),
+  ])
+})
+
 test('get loads the zh-grill-me body and a directory resource base', async () => {
   const provider = m.createProvider()
   const candidates = await provider.list({})
@@ -76,7 +99,7 @@ test('apply registers a provider that lists the same catalog', async () => {
   m.apply({ skills: { registerProvider: (create) => { captured = create() } } })
   assert.equal(captured.name, PROVIDER_NAME)
   const candidates = await captured.list({})
-  assert.equal(candidates.length, 38)
+  assert.equal(candidates.length, 39)
   for (const candidate of candidates) {
     assert.equal(candidate.provider, m.name)
   }

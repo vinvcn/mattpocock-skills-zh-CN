@@ -63,7 +63,7 @@ Discussion 和 Issue 不构成预先批准；本仓库合并不构成上游收�
 
 | Skill | 来源 | 简介 |
 | --- | --- | --- |
-| 暂无条目 |  | 新 Skill 通过评审并合入后，将在这里列出。 |
+| [answer-with-uml](./skills/engineering/answer-with-uml/SKILL.md) | 本仓库维护者 | 结合代码解释调用顺序、状态变化和故障路径，默认给出 PlantUML 图源。[用法与示例](./docs/engineering/answer-with-uml.md) |
 
 <p>
   <a href="https://www.aihero.dev/s/skills-newsletter">
@@ -317,7 +317,7 @@ AI 时代也是一样。你和 agent 之间存在沟通缺口。修复方式是�
 - **[tdd](./skills/engineering/tdd/SKILL.md)** - 使用 red-green-refactor 循环做 test-driven development；一次一个 vertical slice 地构建功能或修复 bug。
 - **[domain-modeling](./skills/engineering/domain-modeling/SKILL.md)** - 主动构建和打磨项目 domain model：挑战术语、用 edge-case scenarios 做压力测试，并内联更新 `GLOSSARY.md` 与 ADRs。
 - **[codebase-design](./skills/engineering/codebase-design/SKILL.md)** - 设计 deep modules 的共享纪律和词汇：小 interface、clean seam、通过 interface 测试。
-- **[talk-in-uml](./skills/engineering/talk-in-uml/SKILL.md)** - 用 UML 2.5.1 沟通软件设计：选择最小图种，输出准确语义的 PlantUML 文本，讨论结构、交互、状态与部署。
+- **[answer-with-uml](./skills/engineering/answer-with-uml/SKILL.md)** - 对照代码选择 UML 图种，一轮确认后给出 PlantUML 图源和说明。可选用本机渲染工具生成离线 HTML。
 - **[code-review](./skills/engineering/code-review/SKILL.md)** - 对 fixed point 以来的 diff 做双轴 review：Standards 与 Spec 分开检查，并用并行 sub-agents 运行。
 - **[pr](./skills/engineering/pr/SKILL.md)** - PR 正文应有的形态：用最小的可视化 summary 讲清变更，附上证明它有效的 before/after 证据，再做一次合并风险判断（单向门还是双向门，外加 blast radius）。
 - **[wizard](./skills/engineering/wizard/SKILL.md)** - 生成一个交互式 bash wizard，带人走过只有人才能完成的步骤：provisioning infrastructure、设置 credentials 或 CI secrets、操作陌生的第三方 dashboard，或执行一次性 migration/cutover。
