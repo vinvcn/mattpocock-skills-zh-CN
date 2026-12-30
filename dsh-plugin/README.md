@@ -2,7 +2,7 @@
 
 ## 这是什么
 
-本插件包把 `mattpocock-skills-zh-CN` 仓库的 38 个可用技能，打包为 DeepSeek Harness（dsh）插件。
+本插件包把 `mattpocock-skills-zh-CN` 仓库的 39 个可用技能，打包为 DeepSeek Harness（dsh）插件。
 
 技能以 `zh-<name>` 命名，并以 `/zh-<name>` 调用，例如 `/zh-grilling`。
 
@@ -16,11 +16,12 @@
    dsh plugin --profile web add @vinvcn/dsh-mattpocock-skills-zh
    ```
 
-   该包尚未发布到 npm 之前，用打包出的 tarball 绝对路径代替包名：
+   测试尚未发布的版本时，可以从仓库根目录打包并安装本地文件。
 
    ```sh
    (cd dsh-plugin && npm pack)
-   dsh plugin --profile web add "$PWD/dsh-plugin/vinvcn-dsh-mattpocock-skills-zh-1.3.3.tgz"
+   version=$(node -p "require('./dsh-plugin/package.json').version")
+   dsh plugin --profile web add "$PWD/dsh-plugin/vinvcn-dsh-mattpocock-skills-zh-${version}.tgz"
    ```
 
 2. 启动 dsh：
@@ -57,10 +58,16 @@ dsh 会拒绝未知斜杠命令，而不会把它当作提示词。因此 Claude
 
 ## 维护者发布
 
-常规路径是 GitHub Actions 自动发布（见 `.github/workflows/publish-dsh-plugin.yml`）：
-把 `package.json` 的 version 与 `.claude-plugin/plugin.json` 对齐后，按 `v<version>`
-打 GitHub Release，workflow 会自动跑完全部门禁并发布到 npm。npm 侧需要一次性配置
-Trusted Publishing（推荐）或 repo secret `NPM_TOKEN`，详见 workflow 文件头部注释。
+dsh 的 npm 包与 Claude Code 插件、Marketplace 插件条目共用本仓库的发行版本。即使只修复 dsh，也要统一升级。按[版本管理规则](https://github.com/vinvcn/mattpocock-skills-zh-CN/blob/main/SYNC.md#版本管理)选择升级方式。在仓库根目录发布补丁时，先预览，再写入并校验。
+
+```sh
+node scripts/bump-version.mjs patch --dry-run
+node scripts/bump-version.mjs patch
+npm --prefix dsh-plugin run version:check
+claude plugin validate . --strict
+```
+
+将三个清单和 npm 锁文件一起提交，按 `v<发行版本>` 发布 GitHub Release。GitHub Actions 会自动检查并发布到 npm。首次发布前需要配置 Trusted Publishing 或 `NPM_TOKEN`，详见 `.github/workflows/publish-dsh-plugin.yml` 文件开头的说明。
 
 手动发布作为兜底：先登录 npm（账号需有权发布 `@vinvcn` scope，且开了 2FA 时
 `npm publish` 会要求 OTP）：
@@ -93,4 +100,4 @@ dsh plugin --profile web add @vinvcn/dsh-mattpocock-skills-zh
 
 `in-progress` 技能仍为 beta。
 
-当前共 38 个技能。
+当前共 39 个技能。

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Software Factory"
+  short_description: "统一软件工厂的设计术语，明确任务、触发条件和接入的服务"
+policy:
+  allow_implicit_invocation: false

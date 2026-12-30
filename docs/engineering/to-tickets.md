@@ -2,7 +2,7 @@
 
 `to-tickets` 把计划、[规格说明](https://www.aihero.dev/ai-coding-dictionary/spec)（spec）或当前对话拆成 issue tracker 上的一组 **[实现任务](https://www.aihero.dev/ai-coding-dictionary/ticket)**，并标明每项任务开始前必须完成的其他任务。
 
-每项任务都是一个 **垂直切片（vertical slice，也称 tracer bullet）**：用一条窄而完整的路径贯穿本次变更涉及的各层（schema、API、UI、tests），完成时就能独立演示或验证。它不同于按技术分层拆分、最后再集成的方式。每项任务还应能在一个全新的[上下文窗口](https://www.aihero.dev/ai-coding-dictionary/context-window)内完成，因为接手它的可能是一个从未见过此前讨论的[新会话](https://www.aihero.dev/ai-coding-dictionary/session)。
+每项任务都是一个 **[垂直切片（vertical slice，也称 tracer bullet）](https://www.aihero.dev/tracer-bullets)**：用一条窄而完整的路径贯穿本次变更涉及的各层（schema、API、UI、tests），完成时就能独立演示或验证。它不同于按技术分层拆分、最后再集成的方式。每项任务还应能在一个全新的[上下文窗口](https://www.aihero.dev/ai-coding-dictionary/context-window)内完成，因为接手它的可能是一个从未见过此前讨论的[新会话](https://www.aihero.dev/ai-coding-dictionary/session)。
 
 ## 何时使用
 
@@ -12,7 +12,7 @@
 | --- | --- |
 | 已有 spec issue，实现工作横跨多个会话 | `/to-tickets`，或 `/to-tickets #<spec_issue>` |
 | 计划只在对话中，尚未写成文档 | `/to-tickets` 会直接读取当前对话，不需要另有 spec |
-| 整个变更可在一个上下文窗口内完成 | 使用 [implement](https://aihero.dev/skills-implement)，无需拆分任务 |
+| 整个变更可在一个[上下文窗口](https://www.aihero.dev/what-is-the-context-window)内完成 | 使用 [implement](https://aihero.dev/skills-implement)，无需拆分任务 |
 | 方案尚未决定 | 先用 [grill-with-docs](https://aihero.dev/skills-grill-with-docs)，再用 [to-spec](https://aihero.dev/skills-to-spec) |
 | [wayfinder](https://aihero.dev/skills-wayfinder) 地图中的决策都已完成 | 先用 [to-spec](https://aihero.dev/skills-to-spec) 汇总地图中的决策，再运行 `/to-tickets` |
 

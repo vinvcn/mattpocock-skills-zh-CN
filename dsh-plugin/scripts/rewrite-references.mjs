@@ -25,15 +25,15 @@ const BEFORE_BLOCKED = 'A-Za-z0-9_/.-'
 /** Characters that, immediately after a skill name, mean the match is a path segment. */
 const AFTER_BLOCKED = 'A-Za-z0-9_/-'
 
-/** The 38 locales skill names, sorted. */
+/** The 39 locales skill names, sorted. */
 export const SKILL_NAMES = [
   'ask-matt',
-  'chief-of-staff',
   'claude-handoff',
   'code-review',
   'codebase-design',
   'diagnosing-bugs',
   'domain-modeling',
+  'ea',
   'git-guardrails-claude-code',
   'grill-me',
   'grill-with-docs',
@@ -44,14 +44,15 @@ export const SKILL_NAMES = [
   'improve-codebase-architecture',
   'loop-me',
   'migrate-to-shoehorn',
+  'perfect-docs',
   'pr',
   'prototype',
   'research',
   'retro',
   'scaffold-exercises',
   'setup-matt-pocock-skills',
-  'setup-pre-commit',
   'setup-ts-deep-modules',
+  'software-factory',
   'tdd',
   'teach',
   'to-questionnaire',

@@ -18,9 +18,12 @@ ADRs 位于 `docs/adr/`，使用连续编号：`0001-slug.md`、`0002-slug.md` �
 
 只有在真正增加价值时才包含这些。多数 ADRs 不需要。
 
-- **Status** frontmatter（`proposed | accepted | deprecated | superseded by ADR-NNNN`）- 当 decisions 会被重新审视时有用
 - **Considered Options** - 只有被拒绝的 alternatives 值得记住时才写
 - **Consequences** - 只有需要指出非显而易见的下游影响时才写
+
+## 决定变化时
+
+应用实际做了什么，以代码为准。ADR 解释为什么这样做。如果代码已经采用了新的方案，写一份新的 ADR，把旧方案列入 Considered Options，说明曾经怎样做、后来为什么放弃，再删除旧 ADR。Git 会保留历史。对不再符合下文标准的 ADR，也一并删除。
 
 ## 编号
 

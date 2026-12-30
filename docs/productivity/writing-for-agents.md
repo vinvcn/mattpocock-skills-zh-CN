@@ -26,7 +26,7 @@
 - **[Context pointers](https://www.aihero.dev/ai-coding-dictionary/context-pointer)**：留在 context 里的 reference，它点名了 context 之外的材料，并编码何时去触达它。一个 skill description 和一行点名某个 doc 的 `AGENTS.md` 是同一个东西。pointer 的_措辞_，而不是它的目标，决定 agent 跟随它时有多可靠。
 - **Information hierarchy**：从 in-file step、到 in-file reference、再到 pointer 背后的 disclosed reference 的阶梯。**[Progressive disclosure](https://www.aihero.dev/ai-coding-dictionary/progressive-disclosure)** 是把材料沿这级阶梯下移，好让顶层保持易读。
 - **Completion criteria**：每个 step 的 done-condition 有多清晰、要求多高，以及这个要求引发的 **legwork**。它们是对抗 **premature completion** 的防线。
-- **Leading words**：一个已经在 model 预训练里的紧凑概念（_tight_、_red_、_tracer bullet_），agent 在运行 document 时用它思考。它在两个地方起作用：在正文中引导 execution，在 pointer 中触发 invocation。
+- **Leading words** 是模型在预训练中已经学到、能用少量文字表达的概念，例如 _tight_、_red_、_[tracer bullet](https://www.aihero.dev/tracer-bullets)_。智能体阅读文档时会借助这些概念思考。它们在正文中指导执行，在引用说明中帮助判断何时调用技能。
 - **Pruning**：single source of truth、relevance，以及逐句应用的 no-op test，对抗 **duplication**、**sediment** 和 **sprawl**。
 
 ## 常见问题

@@ -1,6 +1,6 @@
 ## 它做什么
 
-`code-review` 沿两条轴线 review `HEAD` 与你点名的一个固定点（一个 commit、一个 branch、一个 tag、`main`、`HEAD~5`）之间的 diff。**Standards** 问的是代码是否符合本仓库写代码的方式。**Spec** 问的是代码是否做了来源 issue 或 [spec](https://www.aihero.dev/ai-coding-dictionary/spec) 所要求的事。每条轴线都在各自的 [sub-agent](https://www.aihero.dev/ai-coding-dictionary/subagent) 中运行，这样谁也不会看到对方的推理。
+`code-review` 从你指定的比较基准（提交、分支、标签、`main` 或 `HEAD~5`）开始，检查工作区中的变更。**Standards** 检查代码是否符合仓库的编码规范。**Spec** 检查实现是否满足来源 issue 或[规格说明](https://www.aihero.dev/ai-coding-dictionary/spec)的要求。两项检查各由一个独立的[子代理](https://www.aihero.dev/ai-coding-dictionary/subagent)完成，彼此看不到对方的推理。
 
 这个 skill 从不合并、也从不重新排序这两条轴线。报告以*每条轴线*的最严重问题收尾，并拒绝在它们之间点名一个单独的赢家。一个变更可能通过一条轴线却在另一条上失败。一段遵循了每一条约定、却实现了错误东西的代码通过 Standards 却败给 Spec。一段完全按 [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket) 要求去做、却破坏了仓库约定的代码则相反。一个混合的裁决会让通过的那条轴线掩盖失败的那条。
 
@@ -54,7 +54,7 @@ Spec 轴线需要一份 spec 存在且可找到。它按这个顺序查找：
 - **Plugin marketplace 安装。**每个 skill 都获得一个 `mattpocock-skills:` 前缀，内置的那个在非限定名字下就变得难以够到。
 - **普通 skills 安装。**本地文件会赢，这个 skill 遮蔽内置的。
 
-一个答案是彻底移除 Claude Code 的内置 skills。这能节省大量 [context](https://www.aihero.dev/ai-coding-dictionary/context)，而且冲突不再要紧。遮蔽本身按理说是 Claude Code [harness](https://www.aihero.dev/ai-coding-dictionary/harness) 的一个 bug（skill 作者本应可以随心所欲地给 skill 起名），所以另一个答案是重命名本地副本。`npx skills update` 会撤销对 frontmatter 的编辑或对目录的重命名。用户报告的可持久 workaround 是把 skill fork 到一个新名字，并把 `code-review` 从受管集合中剔除。记下你 fork 自哪个 commit，以便你能手动重新同步。
+建议在 `~/.claude/settings.json` 中设置 `"disableBundledSkills": true`，关闭 Claude Code 的内置技能。这样可以节省[上下文](https://www.aihero.dev/ai-coding-dictionary/context)，避免同名技能冲突，让 [implement](https://aihero.dev/skills-implement) 和 [implement-spec](https://aihero.dev/skills-implement-spec) 按名称找到这里的 `code-review`。同名技能被遮蔽是 Claude Code [运行环境](https://www.aihero.dev/ai-coding-dictionary/harness)的问题。也可以给本地副本改名，但 `npx skills update` 会覆盖对文件头或目录名的修改。有用户选择另存一份改名后的副本，并将 `code-review` 从自动管理的技能列表中移除。采用这种做法时，请记下副本来自哪次提交，便于日后手动同步。
 
 **它的 sub-agents 一直再次调用 `/code-review`，然后生成更多 agents。**
 
@@ -78,7 +78,7 @@ Spec 轴线需要一份 spec 存在且可找到。它按这个顺序查找：
 
 **它会 review 我未提交的工作吗？**
 
-不会。它 diff `<fixed-point>...HEAD`。三点式从 merge-base 度量，排除了 staged 和 working-tree 变更。如果 `implement` 没有做 interim commit，那么 review 看不到即将进入下一次 commit 的那份工作。先 commit，再 review，然后 amend 或追加一个 fixup。
+会。它从指定基准与当前分支的共同祖先开始，检查已有提交、已暂存和未暂存的修改，以及 Git 没有忽略的新文件。工作区中无关的改动也会被审查，建议先将它们单独保存并移出工作区。
 
 ## 它正常工作的标志
 
@@ -92,7 +92,7 @@ Spec 轴线需要一份 spec 存在且可找到。它按这个顺序查找：
 
 `code-review` 是 build chain 靠近尾部的 review 步骤（`grill-with-docs → to-spec → to-tickets → implement → code-review → retro`），也能在你指向它的任何 branch 或 PR 上独立运行。
 
-- [implement](https://aihero.dev/skills-implement) 是最接近的邻居。它驱动构建，并在提交前把此 skill 作为自己的收尾 review 调用。[implement-spec](https://aihero.dev/skills-implement-spec) 则在整条 integration branch 上一次性做同样的事。
+- [implement](https://aihero.dev/skills-implement) 先提交实现，再调用 `code-review` 审查本次会话中的所有提交，修复另行提交。[implement-spec](https://aihero.dev/skills-implement-spec) 会在所有任务合并后统一审查整个集成分支。
 - [retro](https://aihero.dev/skills-retro) 排在它之后并调校它。当一场 session 显示 review 漏掉了某一类错误时，`retro` 会提出 Standards 轴线随后读取的那条 check 或 `CODING_STANDARDS.md` 规则。
 - [pr](https://aihero.dev/skills-pr) 在 review 过的工作推上去之后撰写 pull request 的正文。
 - [to-spec](https://aihero.dev/skills-to-spec) 和 [to-tickets](https://aihero.dev/skills-to-tickets) 产出 Spec 轴线所要核对的那份文档，所以一份含糊的 spec 会让那条轴线也含糊。

@@ -1,8 +1,8 @@
 ## 它做什么
 
-`implement` 构建那些已经被决定好的工作。你把它指向一个 [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket)、一份 [spec](https://www.aihero.dev/ai-coding-dictionary/spec)，或你在对话里刚刚达成的计划，它就写代码、在 seams 上驱动 [tdd](https://aihero.dev/skills-tdd)、边走边 typecheck、最后运行 [code-review](https://aihero.dev/skills-code-review)，并提交到当前 branch。
+把已确定的[实现任务](https://www.aihero.dev/ai-coding-dictionary/ticket)、[规格说明](https://www.aihero.dev/ai-coding-dictionary/spec)或刚在对话中敲定的计划交给 `implement`。它会在约定的测试边界上使用 [tdd](https://aihero.dev/skills-tdd) 编写代码，期间反复做类型检查。完成后，它先把工作提交到当前分支，再用 [code-review](https://aihero.dev/skills-code-review) 审查本次会话中的全部提交。审查发现的问题由它修复，修复另行提交。
 
-它从不重新打开计划。没有访谈、没有澄清轮、没有提出不同方案。上游敲定的任何东西就是输入，这个 skill 的全部工作就是把它变成一次 commit。这正是它区别于对一个全新的 [agent](https://www.aihero.dev/ai-coding-dictionary/agent) 输入"build this"的地方：后者常常会在构建的同时重新设计这件工作。
+`implement` 按已经敲定的方案执行，不会重新访谈或提出其他方案。相比直接让一个全新的 [agent](https://www.aihero.dev/ai-coding-dictionary/agent) “把它做出来”，这样能避免边写代码边重新设计。任务引用有歧义时，它仍会先请你确认。
 
 ## 何时使用
 
@@ -30,15 +30,15 @@
 
 ## 一次运行做什么
 
-一次运行有五个步骤，按顺序：
+一次运行依次完成五个步骤。
 
-1. 读取 ticket 或 spec，厘清 seams。
-2. 在预先认可的 seams 上驱动 [tdd](https://aihero.dev/skills-tdd)，一次一个 red-green 切片。
-3. 频繁 typecheck，边走边运行单个测试文件。
-4. 最后把完整测试套件跑一遍。
-5. 运行 [code-review](https://aihero.dev/skills-code-review)，然后提交到当前 branch。
+1. 阅读实现任务及其关联的规格说明（如有），明确测试边界。
+2. 在事先约定的边界上使用 [tdd](https://aihero.dev/skills-tdd)，每次先写一个失败的测试，再写让它通过的最小实现。
+3. 开发过程中反复做类型检查，运行相关的单个测试文件。
+4. 完成实现后运行完整测试套件。
+5. 先把本次工作提交到当前分支，再运行 [code-review](https://aihero.dev/skills-code-review) 审查本次会话中的所有提交。修复审查发现的问题，并另行提交修复。
 
-一次运行覆盖一个 ticket。[to-tickets](https://aihero.dev/skills-to-tickets) 产出的 tickets 是 tracer-bullet 垂直切片，大小按装进一个全新的 [context window](https://www.aihero.dev/ai-coding-dictionary/context-window) 来定，所以预期的节奏是：清空 context、implement 一个 ticket、提交、再清空。每个 ticket 都是自包含的，所以你可以丢弃上一个 ticket 的 context。
+一次只处理一项实现任务。[to-tickets](https://aihero.dev/skills-to-tickets) 拆出的每项任务都能独立验证，工作量应能放进一个全新的[上下文窗口](https://www.aihero.dev/ai-coding-dictionary/context-window)。开始下一项任务前可以清空上下文，因为每次运行只需要当前任务和对应的规格说明。
 
 ## 预先认可的 seams
 
@@ -48,9 +48,9 @@
 
 ## 常见问题
 
-**它完成了，但我的 ticket 仍然是 open 的，验收标准也仍然未被勾选。**
+**为什么实现和审查都完成了，任务仍未关闭，验收标准也没勾选？**
 
-正确，而且在意料之中。`implement` 没有完成步骤。它在 commit 处结束，从不触碰工作项。在 GitHub Issues 和本地 markdown tracker 上都是如此，所以这不是 tracker 集成问题。它也不会对 `code-review` 产出的 findings 采取行动，更不会勾选源起 issue 上的 `- [ ]` 框。你自己去关闭 ticket 并核对标准。这在依赖链上影响最大，因为 `to-tickets` 把 frontier 定义为所有 blockers 都已关闭的 tickets。如果没有任何东西被关闭，就永远不会有什么东西变得可见地 unblocked。
+`implement` 会修复审查发现的问题并另行提交，但不会自动勾选来源 issue 中的 `- [ ]` 或关闭任务。无论使用 GitHub Issues 还是本地 Markdown 文件，都需要你逐项核对验收标准，确认通过后再关闭任务。`to-tickets` 记录的前置任务全部关闭后，依赖它们的任务才可能开始。
 
 **我可以一次指向我所有的 tickets，或者并行运行几个吗？**
 
@@ -60,26 +60,24 @@
 
 不是内建的。它直接提交到当前 branch。有几个人觉得这太急切，因为代码在他们还来不及验证它能工作之前就落地了。没有任何配置 flag，也没有 PR 模式。人们会在调用里覆盖它（"commit 到一个 branch 并开一个 PR"），或者通过编辑他们本地的那份 skill 副本来覆盖。而当 agent 真的去写 PR 时，[pr](https://aihero.dev/skills-pr) 会塑造它的正文。
 
-**`code-review` 说它看不到我的变更。**
+**可以把代码审查留到下次会话吗？**
 
-`code-review` 审查 `git diff <fixed-point>...HEAD`，那排除了 staged 和 working-tree 的变更。`implement` 在提交之前运行它，所以除非已经存在一个中间 commit，否则那个 diff 里就没有任何东西可审查。多人报告过这一点，而且双方都未修复。先 commit，再对着你分支出去的那个点做 review。
-
-另外，有些人完全不想要运行内的 review，因为一个审查自己刚写的代码的 agent 会偏向自己的方案。在一个全新的 session 里对着一个 fixed point 运行 [code-review](https://aihero.dev/skills-code-review) 是一种有效的替代方案。同样的偏见正是那个 skill 把它的两个轴线放在独立的 sub-agents 里运行的原因。
+可以。调用时说明要跳过本次审查，之后在全新会话中指定比较基准，单独运行 [code-review](https://aihero.dev/skills-code-review)。这样能减少实现者审查自己代码时对原方案的偏好。`code-review` 也会用两个独立的子代理分别检查编码规范和需求，避免两份判断互相影响。
 
 **一个 ticket 烧掉了 150k tokens。我用错了吗？**
 
 很可能没有用错。更可能是 ticket 太大。一次运行要做 codebase 探索、每个 seam 一个 red-green 循环、一整套完整测试和一次 review，所以一个不平凡的 ticket 超过 100k [tokens](https://www.aihero.dev/ai-coding-dictionary/token) 是正常的，而不是某种东西坏掉的迹象。解决办法在上游。在 [to-tickets](https://aihero.dev/skills-to-tickets) 里把 tickets 调到合适大小，让每个都能装进一个全新的 window。如果单个 ticket 老是超支，就拆分它，而不是调高 [effort](https://www.aihero.dev/ai-coding-dictionary/effort) 级别。
 
-**在一个全新 session 里跑 `/implement #2`，却处理了完全无关的东西。**
+**为什么在全新会话里运行 `/implement #2`，处理的却是另一件事？**
 
-agent 把 `#2` 解析成了 context 里的另一个编号列表，比如一个 todo 文件或一个 checklist，而不是配置好的 tracker。`implement` 现在会先从 issue tracker fetch 传入的 reference，开始之前复述它的标题，并在引用有歧义时发问。检查那个标题是否匹配你指的那个 ticket；传入 issue URL 或 `owner/repo#2` 则能彻底消除歧义。
+`#2` 可能被误解为待办清单里的第二项。现在 `implement` 会先从项目配置的 issue tracker 读取任务及其关联的规格说明（如有），在开始前复述任务标题，引用有歧义时先询问。核对它复述的标题，也可以直接传入 issue URL 或 `owner/repo#2`。
 
 ## 它正常工作的标志
 
 - session 以读取 ticket 或 spec 并复述它将构建什么来开场，而不是问你该构建什么。
 - 你能在 trace 里看到一次真实的 `tdd` Skill tool call，而不只是在 diff 里出现测试。
 - Typecheck 和单个测试文件在运行期间反复执行，完整套件在临近结束时跑一次。
-- 运行在你当前 branch 上到达一次 commit，而你无需提示它继续。
+- 它先把实现提交到当前分支，再审查本次会话的所有提交。若有问题，修复会出现在后续提交里。
 - diff 是一个 ticket 分量的变更：贯穿每一层的垂直切片，而不是几个 tickets 被扫成一堆。
 
 ## 它在整体中的位置
@@ -90,7 +88,7 @@ agent 把 `#2` 解析成了 context 里的另一个编号列表，比如一个 t
 grill-with-docs → to-spec → to-tickets → implement → code-review → retro
 ```
 
-它的邻居是 [to-tickets](https://aihero.dev/skills-to-tickets)（产出它所消费的 tickets 并声明决定其顺序的 blocking edges）、[tdd](https://aihero.dev/skills-tdd)（它在每个 seam 上内部驱动它），以及 [code-review](https://aihero.dev/skills-code-review)（它在提交之前运行它）。它位于规划类 skills 的下游并信任它们。它不会重新验证交给它的东西的形状，所以一张结构糟糕的地图或一个横向分层的 ticket 会照原样被构建。
+[to-tickets](https://aihero.dev/skills-to-tickets) 拆分实现任务，用前置依赖明确执行顺序。`implement` 在约定的测试边界上使用 [tdd](https://aihero.dev/skills-tdd)，提交实现后调用 [code-review](https://aihero.dev/skills-code-review) 审查本次会话的所有提交，修复另行提交。它依赖规划阶段的结果，不会重新拆分任务。前期规划有遗漏或按技术层次拆分了任务，都会直接影响实现。
 
 这份信任正是 [wayfinder](https://aihero.dev/skills-wayfinder) 在 [to-spec](https://aihero.dev/skills-to-spec) 处并入这条 chain、而不是把它的地图直接循环进 `implement` 的原因。只有当场得出 effort 很小时，才从一张地图直接去 `implement`。
 

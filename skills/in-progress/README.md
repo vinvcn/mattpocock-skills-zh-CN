@@ -1,16 +1,28 @@
 # In Progress
 
-Beta。这些 skills 是有意公开的——试用它们，告诉我们哪里坏了。在毕业进入稳定 bucket 之前，它们被排除在 plugin 和顶层 README 之外，没有 docs page，并且可能随时变更或消失。
+这些技能还在试用阶段，欢迎试用并反馈问题。进入稳定目录前，它们可能随时调整或移除，暂不提供独立文档页，也不列入顶层 README 或 Claude Code 插件。
 
-Plugin 不会提供它们。直接安装某一个：
+可以按名称单独安装。
 
 ```bash
 npx skills@latest add vinvcn/mattpocock-skills-zh-CN --skill=<name>
 ```
 
-- **[loop-me](./loop-me/SKILL.md)** — 通过多个 sessions 把自己 grilling 成可实现的 workflow specs，使用当前目录作为 stateful workspace。User-invoked。
-- **[writing-beats](./writing-beats/SKILL.md)** — 以自选路径（choose-your-own-adventure）风格，把文章塑造成一段节拍旅程。选一个 starting beat，只写那个 beat，然后 pivot 到下一个，直到文章自然结束。
-- **[writing-fragments](./writing-fragments/SKILL.md)** — Grilling session，从你身上挖掘 fragments——异质的写作素材——并把它们追加到单一文档中，作为未来文章的 raw material。
-- **[writing-shape](./writing-shape/SKILL.md)** — 拿一份 raw material markdown 文件，一段一段地把它塑造成文章，并在每一步论证格式选择。
-- **[claude-handoff](./claude-handoff/SKILL.md)** — 把当前对话交接给一个全新的 background agent，让它立即接手工作，通过 `claude --bg` 以 handoff summary 作为种子。User-invoked。
-- **[setup-ts-deep-modules](./setup-ts-deep-modules/SKILL.md)** — 在 TypeScript repo 中接入 dependency-cruiser，让每个 package 成为 deep module——implementation 隐藏在 subfolders 中，只能通过其 entry-point files 访问，tests 则通过这些 entry points 来验证它。User-invoked。
+## User-invoked
+
+以下技能只能由用户显式调用。
+
+- **[loop-me](./loop-me/SKILL.md)** - 以当前目录保存进度，通过多轮会话追问和澄清需求，整理出可实现的工作流规格说明。
+- **[writing-beats](./writing-beats/SKILL.md)** - 一次只写一个段落或情节节点，再选择接下来的方向，直到文章自然收尾。
+- **[writing-fragments](./writing-fragments/SKILL.md)** - 通过追问收集各类写作素材，追加到同一份文档中，供日后写作使用。
+- **[writing-shape](./writing-shape/SKILL.md)** - 将 Markdown 素材逐段组织成文章，并解释每一步的结构和格式选择。
+- **[claude-handoff](./claude-handoff/SKILL.md)** - 用 `claude --bg` 启动全新的后台代理，传入交接摘要，让它接手当前工作。
+- **[setup-ts-deep-modules](./setup-ts-deep-modules/SKILL.md)** - 在 TypeScript 仓库中接入 dependency-cruiser，让每个包只通过入口文件暴露功能，测试也通过这些入口验证行为。
+- **[software-factory](./software-factory/SKILL.md)** - 在讨论软件工厂的设计时统一术语，明确要运行的任务和接入的服务。
+- **[ea](./ea/SKILL.md)** - 担任行政助理，委托子代理处理任务，把跨会话需要保留的信息写入知识库。
+
+## Model-invoked
+
+以下技能可由模型按需调用，用户也可以显式调用。
+
+- **[perfect-docs](./perfect-docs/SKILL.md)** - 为库的文档站规划 Quick start、Learn、Guides 和 Reference，检查内容归属、学习顺序、代码示例、导出项覆盖、链接和重定向。

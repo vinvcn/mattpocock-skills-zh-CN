@@ -9,7 +9,7 @@ description: 构建并打磨项目的领域模型。适用于讨论 codebase 术
 
 ## 文件结构
 
-多数 repos 只有一个 context：
+按领域驱动设计的划分，多数仓库只有一个[限界上下文（bounded context）](https://martinfowler.com/bliki/BoundedContext.html)。
 
 ```text
 /
@@ -48,6 +48,10 @@ description: 构建并打磨项目的领域模型。适用于讨论 codebase 术
 ### 打磨模糊用语
 
 当用户使用模糊或过载术语时，提出一个精确的 canonical term。"You're saying 'account' - do you mean the Customer or the User? Those are different things."
+
+### 限定泛化名词
+
+同一个上下文中的通用名词（action、event、status、type）如果有多种含义，就加上所属概念来**限定**它。例如，将 **Action** 具体写成 **Message Action**。如果不同含义各自属于不同的上下文，保留原名即可，上下文本身就能限定含义。
 
 ### 讨论具体场景
 

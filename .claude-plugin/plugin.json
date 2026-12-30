@@ -48,7 +48,6 @@
     "./skills/productivity/writing-for-agents",
     "./skills/misc/git-guardrails-claude-code",
     "./skills/misc/migrate-to-shoehorn",
-    "./skills/misc/scaffold-exercises",
-    "./skills/misc/setup-pre-commit"
+    "./skills/misc/scaffold-exercises"
   ]
 }

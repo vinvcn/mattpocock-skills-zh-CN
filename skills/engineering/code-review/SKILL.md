@@ -3,24 +3,24 @@ name: code-review
 description: "从固定点（commit、branch、tag 或 merge-base）开始，按 Standards（代码是否符合本仓库记录的编码标准？）和 Spec（代码是否符合来源 issue/spec 的要求？）两个轴线审查变更。两个审查会在并行子代理中运行，并并排报告。适用于用户想审查 branch、PR、进行中的变更，或要求“review since X”时。"
 ---
 
-对用户提供的 fixed point 与 `HEAD` 之间的 diff 做双轴 review：
+从用户指定的比较基准开始，分别审查变更的两个方面。
 
-- **Standards**：代码是否符合这个 repo 记录下来的 coding standards？
-- **Spec**：代码是否忠实实现来源 issue / spec？
+- **Standards** 检查代码是否符合本仓库明文规定的编码规范。
+- **Spec** 检查实现是否符合来源 issue 或规格说明的要求。
 
-两个轴线都作为**并行 sub-agents**运行，避免互相污染 context；然后这个 skill 聚合它们的 findings。每个 sub-agent 都要使用全新的 context window 启动。
+并行启动两个子代理，各自负责一项审查，最后汇总结果。每个子代理都必须使用全新的上下文窗口启动，避免两项审查相互影响。
 
 Issue tracker 应该已经提供给你；如果没有，请让用户运行 `/setup-matt-pocock-skills`。
 
 ## 流程
 
-### 1. 确定 fixed point
+### 1. 确定比较基准
 
-用户说的任何内容都是 fixed point：commit SHA、branch name、tag、`main`、`HEAD~5` 等。如果用户没有指定，就询问。
+以用户指定的提交 SHA、分支名、标签、`main` 或 `HEAD~5` 等为基准。用户没有指定时，先询问。
 
-先捕获一次 diff command：`git diff <fixed-point>...HEAD`（three-dot，因此比较对象是 merge-base）。同时用 `git log <fixed-point>..HEAD --oneline` 记录 commits 列表。
+用 `git diff --merge-base <fixed-point>` 查看从共同祖先到当前工作区的变更。再用 `git ls-files --others --exclude-standard` 列出 Git 未忽略的未跟踪文件，把这些文件的内容也纳入审查。用 `git log <fixed-point>..HEAD --oneline` 记录提交列表。
 
-继续前，确认 fixed point 能解析（`git rev-parse <fixed-point>`），并且 diff 非空。错误 ref 或空 diff 应该在这里失败，而不是进入两个并行 sub-agents 后才失败。
+启动子代理前，先用 `git rev-parse <fixed-point>` 确认基准可以解析，再确认上述两类变更合起来不为空。基准无效或没有变更时就停止并说明原因。
 
 ### 2. 找到 spec 来源
 
@@ -55,23 +55,23 @@ Issue tracker 应该已经提供给你；如果没有，请让用户运行 `/set
 - **Middle Man**：class 或 function 基本只是在继续委托。-> 删掉它，直接调用真实目标。
 - **Refused Bequest**：subclass 或 implementer 忽略或 override 了继承来的大部分内容。-> 去掉 inheritance，使用 composition。
 
-### 4. 并行启动两个 sub-agents
+### 4. 并行启动两个子代理
 
-把两个 sub-agent 调用一起发出，在前台运行，并聚合它们返回的报告。
+同时发起两项审查，在前台等待并汇总报告。每个子代理都必须使用全新的上下文窗口启动。
 
-**Standards sub-agent prompt** 包含：
+**交给 Standards 子代理的材料和指令**
 
-- 完整 diff command 和 commit list。
-- Step 3 中找到的 standards-source files 列表，**以及 Step 3 的 smell baseline 全文**；sub-agent 没有其他方式读取它。
-- Brief："Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
+- 第 1 步中查看差异和列出未跟踪文件的两条命令，以及提交列表。
+- 第 3 步找到的规范文件列表，以及**第 3 步的代码异味检查清单全文**。子代理无法从其他地方读取这份清单。
+- 按文件和相关差异片段逐项报告。对每一处违反明文规范的改动，注明规范所在的文件和具体规则。对检查清单中的每一处可疑代码异味，写明名称并引用相关差异片段。区分硬性违规与需要判断的问题。违反明文规范可以判为硬性违规，代码异味始终只作为判断提示。仓库的明文规范优先于检查清单。跳过工具已经强制检查的内容。
 
-**Spec sub-agent prompt** 包含：
+**交给 Spec 子代理的材料和指令**
 
-- Diff command 和 commit list。
-- Spec 的 path 或已获取内容。
-- Brief："Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
+- 第 1 步中查看差异和列出未跟踪文件的两条命令，以及提交列表。
+- 规格说明的路径或已经取得的正文。
+- 逐项报告三类问题。哪些要求没有实现或只实现了一部分？哪些行为超出了需求范围？哪些要求看似已经实现，但实现方式可能有误？每项发现都要引用规格说明中的对应原文。
 
-如果缺少 spec，跳过 Spec sub-agent，并在最终报告中说明。
+缺少规格说明时，跳过 Spec 审查，并在最终报告中说明。
 
 ### 5. 汇总
 

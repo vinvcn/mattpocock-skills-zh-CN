@@ -64,9 +64,9 @@ Map 是低分辨率的全局视图，每个 session 加载一次。Open tickets 
 
 每个 ticket 带一个 `wayfinder:<type>` label，取值为 `research`、`prototype`、`grilling`、`task`（见 [Ticket Types](#ticket-类型)）。`wayfinder:` labels 是 map 及其 tickets 携带的唯一 labels，绝不携带 `ready-for-agent` 这类 triage label：它们是 decisions，不是 implementation work。
 
-Session **claim** ticket 的方式，是在任何工作开始前**先**把 ticket assign 给 driving map 的 dev，这样并发的 sessions 就会跳过它。这个 assignee 就是 claim：open 且 unassigned 的 ticket 才是 unclaimed。
+**认领任务**时，先把决策任务（decision ticket）分配给负责推进地图的开发者，再开始工作。这样其他并行会话就会跳过它。未关闭且尚未分配的任务才算无人认领。
 
-Blocking 使用 tracker 的 **native** dependency relationship；这很重要，因为 tracker UI 会可视化 frontier，人类不用打开 map 也能看到哪些 ticket 可拿。只有 tracker 没有 native blocking 时，才退回 body convention。一个 ticket 的所有 blockers 都关闭后，它就是 **unblocked**；**frontier** 是 open、unblocked、unclaimed 的 children，也就是已知世界的边缘。
+优先用问题跟踪系统的原生依赖关系记录前置依赖，方便大家在界面上直接查看。系统不支持时，改用正文记录。认领前要核对两处记录。**可开始任务集合（frontier）** 只包含尚未关闭、无人认领且所有前置任务均已关闭的子任务。无法核实依赖状态时，先不要认领。
 
 答案不写进 body，而是在 resolution 时记录（见 [Work through the map](#沿着地图推进)）。解决 ticket 时产生的 assets 从 issue 链接出去，不粘贴进 body。
 
@@ -74,8 +74,8 @@ Blocking 使用 tracker 的 **native** dependency relationship；这很重要，
 
 每个 ticket 都是 **HITL**（human in the loop，与能代表自己发言的人类一起处理）或 **AFK**（agent 独立驱动）。HITL ticket 只能通过 live exchange 解决；agent 绝不能替人类回答。一旦 grilling agent 自问自答，它就已经坏了。
 
-- **Research**（AFK）：阅读 documentation、third-party APIs，或 knowledge bases 等 local resources，找出某项 decision 正在等待的事实。交给调用 Skill 工具并指定 `research` 的 **subagent** 解决。当需要当前 working directory 外的知识时使用。
-- **Prototype**（HITL）：通过 cheap、rough、concrete artifact 提高讨论 fidelity，例如 outline、rough take、stub，或通过调用 Skill 工具并指定 `prototype` 写 UI/logic code。Prototype 作为 asset 链接。当核心问题是 "how should it look" 或 "how should it behave" 时使用。
+- **Research**（AFK）用于查明决策所需、当前工作目录中找不到的事实。用全新的上下文窗口启动子代理，让它调用 Skill 工具并指定 `research`，查阅文档、第三方 API 或本地知识库等资料。每项调研都是某个 `grilling` 决策任务的前置任务，调研结果也在该决策任务中讨论。
+- **Prototype**（HITL）用于确认界面应该是什么样子，或功能应该如何运行。调用 Skill 工具并指定 `prototype`，在任务中附上原型链接。
 - **Grilling**（HITL）：Conversation。默认类型。始终调用两次 Skill 工具，分别指定 `grilling` 和 `domain-modeling`。
 - **Task**（HITL 或 AFK）：做出 _decision_ 前必须完成、但本身没有要 decide、prototype 或 research 的 manual work。例如注册服务以评估其 API、配置访问权限、移动数据以看清 shape。这是唯一会 _do_ 而不是 decide 的类型；它凭借解锁 decision 而存在，而不是交付 destination。Agent 能独立完成时采用 AFK，否则给人类精确 checklist（HITL）。工作完成后 resolved；答案记录做了什么，以及后续 tickets 依赖的事实（credentials location、new URLs、row counts 等）。
 
@@ -112,17 +112,19 @@ Out-of-scope work 永远不会 graduate；frontier 会停在 destination。只�
 2. **Map the frontier.** 再 grill 一次，这次采用 **breadth-first**：覆盖整个空间，而不是深入一条 thread，浮现 open decisions 和现在可开始的 first steps。**如果没有 fog**，说明路径已经清晰，整个 journey 一个 session 就能完成，你不需要 map。停止并询问用户如何继续。
 3. **Create the map**（label `wayfinder:map`）：填好 Destination 和 Notes，Decisions-so-far 为空，把 fog 勾勒进 **Not yet specified**。
 4. **Create the tickets you can specify now** 作为 map 的 child issues，然后第二遍再 wire blocking edges（issues 需要 ids 后才能互相引用）。交叉引用也要在这一遍写好，使用真实 ids：占位符 `#<n>` 会自动链接到无关的 issue。Wiring 会把它们分成 frontier 和 blocked；现在还说不清的都留在 **Not yet specified**。
-5. **启动 research subagents。** 对刚创建的每个 `research` ticket，并行启动一个使用全新 context window 的 subagent，调用 Skill 工具并指定 `research` 来解决它；findings 保存在一次性的 `research/<name>` branch，并从 ticket 留下 context pointer。推送 branch 但不开 PR：它永远不会被 merge。
+5. **并行调研。** 为刚创建的每个 `research` 任务分别启动一个子代理。每个子代理都必须使用全新的上下文窗口，调用 Skill 工具并指定 `research`。将调研结果保存在一次性分支 `research/<name>`，并在任务中留下摘要和链接。推送分支，不开 PR，也不合并该分支。
 6. 停止。Charting 是一个 session 的工作；不要在这个 session 中手动 resolve tickets。
 
 ### 沿着地图推进
 
-用户用 map（URL 或 number）调用。Ticket 是 **optional**；没有 ticket 时，你选择下一个 decision，而不是用户选择。
+用户提供地图的 URL 或编号，也可以点名要处理的决策任务。未点名时，由你选择下一项。
 
-1. 加载 **map**：低分辨率视图，而不是每个 ticket body。
-2. 选择 ticket。用户点名就用它；否则按顺序拿第一个 frontier ticket。**Claim it**：任何工作开始前先 assign 给自己。
-3. 按它的 `wayfinder:<type>` label 所命名的类型 resolve 它（见 [Ticket Types](#ticket-类型)）。读 label，而不只是 body：body 从不写明类型。按需 **zoom**，只在需要时获取相关或已关闭 ticket 的完整 body；调用 `## Notes` block 提到的 skills。不确定时调用两次 Skill 工具，分别指定 `grilling` 和 `domain-modeling`。
-4. 记录 resolution：把答案作为 **resolution comment** 发布，**close** issue，并向 map 的 Decisions-so-far 追加 context pointer。
-5. 添加新浮现的 tickets（create-then-wire）；把答案已经说清的 fog graduate 成 ticket，并从 **Not yet specified** 清掉每个已升级 patch，让它只作为新 ticket 存在。如果答案表明这个或其他 ticket 位于 destination 之外，将其 **rule out of scope**，而不是当作路线的一部分解决。如果这个 decision 使 map 其他部分失效，更新或删除那些 tickets。
+1. 先加载地图概览，按需读取任务正文，避免一次加载所有详情。
+2. **选择并认领任务。** 用户点名时，只检查该任务。若任务已关闭、已被认领、仍有未完成的前置任务或状态无法核实，说明原因并停下。用户未点名时，按地图顺序选择第一个当前可以开始的决策任务。开始前先把任务分配给自己。
+   - 如果没有可选任务，而 **Not yet specified** 仍有内容，询问用户如何把这些事项拆成决策任务。该部分清空前，地图还未完成。
+   - 如果该部分已经清空，仍要检查是否有尚未关闭的任务，例如正在等待前置任务或由其他人处理的任务。只有所有决策都已解决、通往目标的路径清晰时，地图才算完成。没有选中任务时，停在这一步。
+3. 查看 `wayfinder:<type>` 标签，按[任务类型](#ticket-类型)处理。任务正文不含类型，必须读标签。需要时再查看相关任务或已关闭任务的完整正文。调用 `## Notes` 中列出的技能。若某个技能仅限用户调用，请提示用户显式调用。拿不准时，调用两次 Skill 工具，分别指定 `grilling` 和 `domain-modeling`。
+4. 将答案作为评论发布，关闭 issue，再在地图的 `## Decisions so far` 下添加一行摘要，用任务标题链接到已关闭的 issue。
+5. 为新出现的问题先创建任务，再关联前置依赖。把已经能说清的事项转成决策任务，并从 **Not yet specified** 中移除对应内容，避免重复。如果答案表明某项任务超出目标范围，按[超出范围](#超出范围)处理。如果决定让地图的其他部分失效，更新或删除相应任务。
 
-用户可能并行运行 unblocked tickets，所以要预期其他 sessions 同时编辑 tracker。
+用户可能同时推进多项可开始的任务。更新前请检查问题跟踪系统中是否有其他会话刚写入的内容。

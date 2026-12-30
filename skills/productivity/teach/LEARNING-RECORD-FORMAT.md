@@ -38,7 +38,6 @@ Learning records 存放在 `./learning-records/` 中，并使用 sequential numb
 ### _不_ 符合条件的情形
 
 - 只是覆盖过的 material。覆盖不等于学习。等待 evidence。
-- 任何已经在 [[GLOSSARY.md]] 中作为 term definition 简洁捕获的内容。不要重复。
 - 逐 session 的 activity logs。Learning records 不是 journal，而是 decision-grade insights。
 
 ## 记录的替代

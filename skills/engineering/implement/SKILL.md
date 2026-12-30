@@ -4,14 +4,14 @@ description: "基于 spec 或 ticket 集合实现一段工作。"
 disable-model-invocation: true
 ---
 
-实现用户在 spec 或 tickets 中描述的工作。
+实现用户在规格说明（spec）或实现任务中描述的工作。
 
-如果用户传入 ticket reference，先从 issue tracker 获取它，并在开始前复述它的标题。如果 reference 有歧义，先询问。
+如果用户提供了任务编号或链接，先从 issue tracker 读取任务及其关联的规格说明（如有），并在动手前复述任务标题。引用有歧义时，先向用户确认。
 
-尽可能在预先约定好的 seams 上调用 Skill 工具并指定 `tdd`。
+尽可能在事先约定的测试边界上调用 Skill 工具，指定 `tdd`。
 
-定期运行 typechecking，定期运行单个测试文件，并在最后运行完整测试套件。
+开发过程中定期做类型检查并运行单个测试文件，最后运行完整测试套件。
 
-完成后，调用 Skill 工具并指定 `code-review` 来审查这次工作。
+先把本次工作提交到当前分支。
 
-把工作提交到当前 branch。
+再调用 Skill 工具并指定 `code-review`，审查本次会话中的所有提交。修复审查发现的问题，并在原有提交之上另行提交修复。

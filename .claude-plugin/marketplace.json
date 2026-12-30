@@ -9,6 +9,7 @@
     {
       "name": "mattpocock-skills",
       "source": "./",
+      "version": "1.3.3",
       "description": "Matt Pocock 面向真实工程工作的 agent skills：持续追问、spec/ticket flows、TDD、代码审查、领域建模等。",
       "category": "engineering",
       "keywords": [
