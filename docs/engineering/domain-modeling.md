@@ -55,7 +55,7 @@ Glossary 和 ADR 有不同的门槛。这个 skill 的大部分麻烦都来自�
 这个体量是症状。病因是文件吸收了一直不属于 glossary 的 implementation detail 和决策。修复是一条直接指令：`/grill-with-docs make my GLOSSARY.md more concise and remove any implementation details from it`。拿它跑一份臃肿的文件，大部分会消失。只有在文件精简、且仍覆盖一个读者不会想同时持有的两个 domain 时，才用 `GLOSSARY-MAP.md` 来拆分。拆一份臃肿的文件只会给你几份臃肿的文件。Skill 在这里的指导还不足以在第一时间阻止这种增长，而追踪它的 issue 仍然开着。
 
 **我需要的是 `GLOSSARY.md` 还是 `GLOSSARY-MAP.md`？**
-先从一份 `GLOSSARY.md` 开始。数的是[限界上下文（bounded contexts）](https://martinfowler.com/bliki/BoundedContext.html)，而不是 package：一个有二十个 package 的 monorepo 可以共用同一套语言。当同一个词在 repo 的两个地方含义不同、而且两种含义都成立时，再换成 `GLOSSARY-MAP.md`。要做这次拆分，运行 `/domain-modeling split GLOSSARY.md by bounded context`。每个 context 得到自己的 `GLOSSARY.md`，repo 根目录的 map 链接到它们。
+先用一份 `GLOSSARY.md`。是否拆分取决于[限界上下文（bounded contexts）](https://martinfowler.com/bliki/BoundedContext.html)的数量。即使仓库里有二十个包，也可以共用一套术语。只有当同一个词在仓库的不同部分含义不同、且各自都成立时，才需要 `GLOSSARY-MAP.md`。运行 `/domain-modeling split GLOSSARY.md by bounded context` 后，每个上下文都有独立的 `GLOSSARY.md`，仓库根目录的索引链接到这些文件。
 
 **为什么是 `GLOSSARY.md` 而不是 `CONTEXT.md`？**
 在 1.3.0 之前它叫 `CONTEXT.md`（以及 `CONTEXT-MAP.md`）。这个文件是一份 glossary，别无其他，所以 `GLOSSARY.md` 恰如其名，而且（正如一位读者所言）「with ai agents everything is [context](https://www.aihero.dev/ai-coding-dictionary/context)」。如果你的 repo 里还有一份 `CONTEXT.md`，重新运行 `/setup-matt-pocock-skills`：它会提议 `git mv` 这个文件并更新 `docs/agents/domain.md`。这套里的每个 skill 都在找 `GLOSSARY.md`，所以保留旧名字意味着给它们全部打补丁。

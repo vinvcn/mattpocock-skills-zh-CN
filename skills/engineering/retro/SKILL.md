@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 ## 步骤
 
-1. 调用 Skill 工具并指定 `writing-for-agents`，获取 steering files 的风格指南。
+1. 调用 Skill 工具并指定 `writing-for-agents`，获取编写智能体指引文件的风格指南。
 
 2. 阅读用户指定 session 的 primary sources。这可能意味着在本机搜索 session logs。如果用户没有指定 session，默认使用当前 session。
 

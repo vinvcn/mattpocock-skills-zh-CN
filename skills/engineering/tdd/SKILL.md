@@ -29,7 +29,7 @@ Tests 应通过 public interfaces 验证 behavior，而不是 implementation det
 
 - **Implementation-coupled**：mock internal collaborators、测试 private methods，或通过 side channel 验证（例如不用 interface 而直接查询 database）。特征是 refactor 时 test 失败，但 behavior 没变。
 - **Tautological**：assertion 以和代码相同的方式重新计算 expected value（`expect(add(a, b)).toBe(a + b)`、手工按同一逻辑生成 snapshot、把 constant 断言等于它自己），因此天然 pass，永远无法与代码 disagree。Expected values 必须来自独立 source of truth：known-good literal、worked example 或 spec。
-- **Mock drift**：边界 mock 返回、抛出或写入了真实依赖绝不会有的内容，于是 test 在一个并不存在的 behavior 上通过。Mock 的 behavior 也要取自独立的 source of truth：录制的 response、依赖的 docs 或 types，或一个 contract test。
+- **Mock drift**。如果边界上的 mock 返回了真实依赖不会返回的值、抛出了它不会抛出的异常，或写入了它不会写入的数据，测试就可能因虚构的行为而通过。要用独立依据确定 mock 的行为，例如录制的响应、依赖的文档或类型定义、契约测试。
 - **Horizontal slicing**：先写所有 tests，再写所有 implementation。批量 tests 验证的是 _想象中的_ behavior：你测试的是东西的 _shape_，不是 user-facing behavior；tests 会对真实变化迟钝，并在理解 implementation 前承诺 test structure。改用 **vertical slices**：一个 test -> 一个 implementation -> repeat，每个 test 都是回应上一轮学习的 **tracer bullet**。
 
 ## Loop 的规则

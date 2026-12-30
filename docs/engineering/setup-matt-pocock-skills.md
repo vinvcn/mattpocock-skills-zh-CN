@@ -33,7 +33,7 @@
 | --- | --- | --- |
 | **Issue tracker** | 与你的 `git remote` 匹配的那个 | 总是，因为这是唯一一个真正的选择 |
 | **Triage labels** | 保留五个 canonical 名称（`needs-triage`、`needs-info`、`ready-for-agent`、`ready-for-human`、`wontfix`） | 仅在安装了 `triage` skill 时 |
-| **Domain docs** | single-context：根目录一个 `GLOSSARY.md` 加 `docs/adr/` | 仅当它发现多个限界上下文时，然后它提供 multi-context 的 `GLOSSARY-MAP.md` |
+| **领域文档** | 单个限界上下文使用根目录的 `GLOSSARY.md` 和 `docs/adr/` | 发现多个限界上下文时，才提供用 `GLOSSARY-MAP.md` 索引多份术语表的选项 |
 
 中文输出约定不需要额外选择：使用简体中文交流时，AI 应采用自然、直接的表达，保留命令和代码标识符，并准确说明状态、条件和操作。它写在 `## Agent skills` 块中，随项目配置一起生效；用户使用其他语言时，仍以用户选择的语言为准。
 

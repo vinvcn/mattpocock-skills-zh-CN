@@ -87,7 +87,7 @@ disable-model-invocation: true
 
 ## Parent (optional)
 
-Tracker 上父 issue 的标题，后面跟它的引用。
+先写父 issue 的标题，再附上它在 issue tracker 中的引用。
 
 ## What to build
 

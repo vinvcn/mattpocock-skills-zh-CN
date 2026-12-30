@@ -9,7 +9,7 @@ description: 构建并打磨项目的领域模型。适用于讨论 codebase 术
 
 ## 文件结构
 
-多数 repos 只有一个[限界上下文（bounded context）](https://martinfowler.com/bliki/BoundedContext.html)，这是 DDD 意义上的说法：
+按领域驱动设计的划分，多数仓库只有一个[限界上下文（bounded context）](https://martinfowler.com/bliki/BoundedContext.html)。
 
 ```text
 /
@@ -51,7 +51,7 @@ description: 构建并打磨项目的领域模型。适用于讨论 codebase 术
 
 ### 限定泛化名词
 
-当一个泛化名词（action、event、status、type）在同一个 context 里可能指两样东西时，用拥有它的概念来**限定**它：写 **Message Action**，而不是 **Action**。跨 contexts 时保持裸名词，context 本身已经起到了**限定**作用。
+同一个上下文中的通用名词（action、event、status、type）如果有多种含义，就加上所属概念来**限定**它。例如，将 **Action** 具体写成 **Message Action**。如果不同含义各自属于不同的上下文，保留原名即可，上下文本身就能限定含义。
 
 ### 讨论具体场景
 

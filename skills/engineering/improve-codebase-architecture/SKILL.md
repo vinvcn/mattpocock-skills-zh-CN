@@ -51,7 +51,7 @@ Report 使用 **Tailwind via CDN** 做 layout/styling，用 **Mermaid via CDN** 
 
 Report 末尾包含**首选推荐区**：你会先处理哪个 candidate，以及为什么。
 
-**用 `GLOSSARY.md` vocabulary 表达 domain，用 `codebase-design` skill 的 vocabulary 表达 architecture。** 如果 `GLOSSARY.md` 定义了 "Order"，就说 "Order intake module"，不要说 "FooBarHandler"，也不要说 "Order service"。
+**用 `GLOSSARY.md` 中的术语描述业务领域，用 `codebase-design` 中的术语描述架构。** 如果 `GLOSSARY.md` 定义了 “Order”，就用 “Order intake module”，避免使用 “FooBarHandler” 或 “Order service”。
 
 **ADR conflicts**：如果 candidate 与现有 ADR 冲突，只有在 friction 真实到值得重新打开 ADR 时才提出。Card 中明确标记（例如 warning callout：_"contradicts ADR-0007 - but worth reopening because..."_）。不要列出 ADR 理论上禁止的每个 refactor。
 
@@ -61,9 +61,9 @@ Report 末尾包含**首选推荐区**：你会先处理哪个 candidate，以�
 
 ### 3. Grilling 循环
 
-用户选中 candidate 后，调用两次 Skill 工具，分别指定 `grilling` 和 `domain-modeling`。与用户走完 decision tree：constraints、dependencies、deepened module 的形状、seam 后面放什么、哪些 tests 能保留。
+用户选定候选方案后，调用两次 Skill 工具，分别指定 `grilling` 和 `domain-modeling`。与用户逐项确认约束、依赖关系、深化后的模块结构、哪些实现细节应隐藏在边界之后，以及哪些测试可以保留。
 
-Side effects 随 decisions 成形而内联发生：
+随着各项决定逐步明确，及时执行对应的操作。
 
 - **要用 `GLOSSARY.md` 中不存在的概念命名 deepened module？** 把 term 加入 `GLOSSARY.md`。若文件不存在，按需创建。
 - **对话中打磨了 fuzzy term？** 立即更新 `GLOSSARY.md`。
