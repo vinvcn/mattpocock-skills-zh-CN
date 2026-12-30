@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · make-bot-ui
+  short_description: 制作通过 webhook 唤醒 Grok Bot 的界面
+policy:
+  allow_implicit_invocation: false

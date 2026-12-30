@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · benchmark-checklist
+  short_description: 核对瓶颈、误差和性能数据的实际意义
+policy:
+  allow_implicit_invocation: false

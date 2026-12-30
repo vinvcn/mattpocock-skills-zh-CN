@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · technical-writing
+  short_description: 按读者的任务组织和润色技术文档
+policy:
+  allow_implicit_invocation: false

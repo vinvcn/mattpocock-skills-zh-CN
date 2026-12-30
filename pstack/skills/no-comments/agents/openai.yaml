@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · no-comments
+  short_description: 评审注释并用可执行的检查落实约束
+policy:
+  allow_implicit_invocation: false

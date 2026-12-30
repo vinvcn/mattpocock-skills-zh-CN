@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · swarm
+  short_description: 并行分工，收齐结果后汇总报告
+policy:
+  allow_implicit_invocation: false

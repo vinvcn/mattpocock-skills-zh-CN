@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · create-formal-verification-skill
+  short_description: 为项目建立可重复的形式化验证
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · reproduce-and-fix-issues
+  short_description: 用界面证据复现并修复已确认的缺陷
+policy:
+  allow_implicit_invocation: false

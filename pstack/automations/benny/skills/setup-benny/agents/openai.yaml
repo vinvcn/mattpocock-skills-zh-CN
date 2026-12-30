@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · setup-benny
+  short_description: 在目标仓库配置 Benny 自动化
+policy:
+  allow_implicit_invocation: false

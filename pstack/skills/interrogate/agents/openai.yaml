@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · interrogate
+  short_description: 交叉检验变更，只报告能复现的问题
+policy:
+  allow_implicit_invocation: false

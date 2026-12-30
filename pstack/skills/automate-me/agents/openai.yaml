@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · automate-me
+  short_description: 把日常工作习惯整理成个人模式技能
+policy:
+  allow_implicit_invocation: false

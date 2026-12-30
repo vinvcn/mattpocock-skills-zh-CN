@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · maintain-verification-skill
+  short_description: 实测应用，修正过时的功能地图
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · triage-issue-reports
+  short_description: 逐条分诊 Slack 中的问题报告
+policy:
+  allow_implicit_invocation: false

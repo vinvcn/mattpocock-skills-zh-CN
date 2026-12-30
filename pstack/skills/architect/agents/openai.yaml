@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · architect
+  short_description: 先设计类型、签名和模块边界，再实现
+policy:
+  allow_implicit_invocation: false

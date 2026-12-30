@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · principle-migrate-callers-then-delete-legacy-apis
+  short_description: 工程原则 · 迁移调用方后删除旧 API
+policy:
+  allow_implicit_invocation: false

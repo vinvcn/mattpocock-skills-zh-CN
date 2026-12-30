@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · principle-separate-before-serializing-shared-state
+  short_description: 工程原则 · 先隔离，再考虑串行写入共享状态
+policy:
+  allow_implicit_invocation: false

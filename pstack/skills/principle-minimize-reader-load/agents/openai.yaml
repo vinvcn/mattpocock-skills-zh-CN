@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · principle-minimize-reader-load
+  short_description: 工程原则 · 减轻阅读负担
+policy:
+  allow_implicit_invocation: false

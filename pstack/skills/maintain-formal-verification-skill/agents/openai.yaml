@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · maintain-formal-verification-skill
+  short_description: 对照变更更新形式化模型和验证条件
+policy:
+  allow_implicit_invocation: false

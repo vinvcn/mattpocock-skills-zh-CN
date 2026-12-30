@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · principle-outcome-oriented-execution
+  short_description: 工程原则 · 以结果为导向
+policy:
+  allow_implicit_invocation: false

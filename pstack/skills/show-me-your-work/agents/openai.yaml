@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · show-me-your-work
+  short_description: 在 TSV 中记录决策、证据和结果
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · principle-laziness-protocol
+  short_description: 工程原则 · 偷懒原则
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · ketchup
+  short_description: 回顾上次发言以来的进展和待决定事项
+policy:
+  allow_implicit_invocation: false

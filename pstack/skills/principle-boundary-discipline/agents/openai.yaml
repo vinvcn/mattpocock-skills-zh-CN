@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · principle-boundary-discipline
+  short_description: 工程原则 · 严守系统边界
+policy:
+  allow_implicit_invocation: false

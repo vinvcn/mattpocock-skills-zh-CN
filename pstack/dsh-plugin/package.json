@@ -1,0 +1,23 @@
+{
+  "name": "@vinvcn/dsh-pstack-zh",
+  "version": "0.15.51",
+  "description": "pstack 简体中文技能包，供 DeepSeek Harness 通过 /zh-pstack-<name> 调用",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vinvcn/mattpocock-skills-zh-CN.git",
+    "directory": "pstack/dsh-plugin"
+  },
+  "main": "index.js",
+  "exports": { ".": "./index.js", "./package.json": "./package.json" },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "files": ["index.js", "cordis.patch.yml", "dist", "LICENSE", "README.md"],
+  "engines": { "node": ">=22.19.0" },
+  "devDependencies": { "yaml": "^2.9.1" },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "npm run build && node --test plugin.test.mjs",
+    "prepack": "npm test"
+  }
+}

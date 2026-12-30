@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · principle-exhaust-the-design-space
+  short_description: 工程原则 · 充分探索设计空间
+policy:
+  allow_implicit_invocation: false

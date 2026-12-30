@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · principle-foundational-thinking
+  short_description: 工程原则 · 打好基础
+policy:
+  allow_implicit_invocation: false

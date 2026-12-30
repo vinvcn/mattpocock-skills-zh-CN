@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · principle-build-the-lever
+  short_description: 工程原则 · 构建可复用的工具
+policy:
+  allow_implicit_invocation: false

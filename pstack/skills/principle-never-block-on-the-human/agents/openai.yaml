@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · principle-never-block-on-the-human
+  short_description: 工程原则 · 别停下来等人
+policy:
+  allow_implicit_invocation: false

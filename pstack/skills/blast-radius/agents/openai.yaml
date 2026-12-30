@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · blast-radius
+  short_description: 找出改动的影响范围，用真实代码验证
+policy:
+  allow_implicit_invocation: false

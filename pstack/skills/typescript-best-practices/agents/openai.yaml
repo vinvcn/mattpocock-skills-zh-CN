@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · typescript-best-practices
+  short_description: 用 TypeScript 的类型系统表达约束
+policy:
+  allow_implicit_invocation: false

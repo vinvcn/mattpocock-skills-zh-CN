@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · unslop
+  short_description: 去掉文字中的套话和 AI 腔
+policy:
+  allow_implicit_invocation: false

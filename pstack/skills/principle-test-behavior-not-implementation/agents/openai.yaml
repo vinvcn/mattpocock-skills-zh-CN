@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · principle-test-behavior-not-implementation
+  short_description: 工程原则 · 测试可观察行为，避免绑定实现
+policy:
+  allow_implicit_invocation: false

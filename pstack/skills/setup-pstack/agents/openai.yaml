@@ -1,0 +1,3 @@
+interface:
+  display_name: pstack · setup-pstack
+  short_description: 配置各角色的模型和推理预算

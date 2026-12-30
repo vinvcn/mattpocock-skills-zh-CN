@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · how
+  short_description: 讲清子系统的架构和运行流程
+policy:
+  allow_implicit_invocation: false

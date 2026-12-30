@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · poteto-help
+  short_description: 按任务选择合适的技能和用法
+policy:
+  allow_implicit_invocation: false

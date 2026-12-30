@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · ketchup-video
+  short_description: 用带字幕的短视频回顾工作进展
+policy:
+  allow_implicit_invocation: false

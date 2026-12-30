@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · no-prose
+  short_description: 用自动检查和盲测精简智能体说明
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · bro
+  short_description: 用平实的语言复述上一条消息
+policy:
+  allow_implicit_invocation: false

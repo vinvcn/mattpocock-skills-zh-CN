@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · in-your-own-words
+  short_description: 开始前用自己的话复述用户的目标
+policy:
+  allow_implicit_invocation: false

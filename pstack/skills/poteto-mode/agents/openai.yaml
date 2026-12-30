@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · poteto-mode
+  short_description: 选择操作手册，组织实施和验证
+policy:
+  allow_implicit_invocation: false

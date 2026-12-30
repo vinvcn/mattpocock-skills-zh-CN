@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · principle-fix-root-causes
+  short_description: 工程原则 · 修复根因
+policy:
+  allow_implicit_invocation: false

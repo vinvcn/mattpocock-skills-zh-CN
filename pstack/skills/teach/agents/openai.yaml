@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · teach
+  short_description: 结合实现和历史逐步讲解一项工作
+policy:
+  allow_implicit_invocation: false

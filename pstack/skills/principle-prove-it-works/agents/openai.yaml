@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · principle-prove-it-works
+  short_description: 工程原则 · 证明它确实有效
+policy:
+  allow_implicit_invocation: false

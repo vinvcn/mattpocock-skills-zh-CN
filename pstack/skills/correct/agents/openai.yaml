@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · correct
+  short_description: 用结构和自动检查消除反复出现的错误
+policy:
+  allow_implicit_invocation: false

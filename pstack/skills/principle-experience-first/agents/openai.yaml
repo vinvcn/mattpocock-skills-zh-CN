@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · principle-experience-first
+  short_description: 工程原则 · 体验优先
+policy:
+  allow_implicit_invocation: false

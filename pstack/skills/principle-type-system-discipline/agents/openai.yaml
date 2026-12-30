@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · principle-type-system-discipline
+  short_description: 工程原则 · 严守类型系统约束
+policy:
+  allow_implicit_invocation: false

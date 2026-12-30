@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · principle-explain-the-number
+  short_description: 工程原则 · 解释测量数字
+policy:
+  allow_implicit_invocation: false

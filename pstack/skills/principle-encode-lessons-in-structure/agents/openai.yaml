@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · principle-encode-lessons-in-structure
+  short_description: 工程原则 · 把经验落实到结构中
+policy:
+  allow_implicit_invocation: false

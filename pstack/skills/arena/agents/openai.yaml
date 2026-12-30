@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · arena
+  short_description: 并行试做同一任务，交叉评审后整合方案
+policy:
+  allow_implicit_invocation: false

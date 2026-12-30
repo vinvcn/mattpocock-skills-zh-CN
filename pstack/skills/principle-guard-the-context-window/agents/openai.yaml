@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · principle-guard-the-context-window
+  short_description: 工程原则 · 保护上下文窗口
+policy:
+  allow_implicit_invocation: false

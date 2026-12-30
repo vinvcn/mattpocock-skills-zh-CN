@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · figure-it-out
+  short_description: 为复杂任务设计可核查的操作手册
+policy:
+  allow_implicit_invocation: false

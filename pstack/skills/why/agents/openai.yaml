@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · why
+  short_description: 从提交与评审记录中追溯设计原因
+policy:
+  allow_implicit_invocation: false

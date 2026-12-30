@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · recall
+  short_description: 从近期对话及共享记录还原工作背景
+policy:
+  allow_implicit_invocation: false

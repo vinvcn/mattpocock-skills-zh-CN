@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · reframe
+  short_description: 用专业术语重新描述要解决的问题
+policy:
+  allow_implicit_invocation: false

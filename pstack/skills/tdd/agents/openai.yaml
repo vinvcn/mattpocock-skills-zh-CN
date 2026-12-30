@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · tdd
+  short_description: 先写失败的回归测试，再修复缺陷
+policy:
+  allow_implicit_invocation: false

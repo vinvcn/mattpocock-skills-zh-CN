@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · principle-sequence-verifiable-units
+  short_description: 工程原则 · 按可验证的单元安排工作
+policy:
+  allow_implicit_invocation: false

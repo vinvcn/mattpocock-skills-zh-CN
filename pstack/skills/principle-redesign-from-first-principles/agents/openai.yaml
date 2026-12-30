@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · principle-redesign-from-first-principles
+  short_description: 工程原则 · 从第一性原理重新设计
+policy:
+  allow_implicit_invocation: false

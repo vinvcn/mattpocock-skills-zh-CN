@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · principle-make-operations-idempotent
+  short_description: 工程原则 · 确保操作幂等
+policy:
+  allow_implicit_invocation: false

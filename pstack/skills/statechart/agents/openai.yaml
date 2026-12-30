@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · statechart
+  short_description: 检查并图解 TLA+ 模型或 Lean 4 证明
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · principle-subtract-before-you-add
+  short_description: 工程原则 · 先删后加
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · create-verification-skill
+  short_description: 生成带功能地图的项目验证技能
+policy:
+  allow_implicit_invocation: false

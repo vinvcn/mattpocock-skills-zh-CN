@@ -1,0 +1,5 @@
+interface:
+  display_name: pstack · reflect
+  short_description: 将会话中可复用的经验落实到已有技能
+policy:
+  allow_implicit_invocation: false
