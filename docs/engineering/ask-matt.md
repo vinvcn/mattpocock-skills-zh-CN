@@ -2,7 +2,7 @@
 
 `ask-matt` 是本仓库 skills 的 router。你描述当前处境（一个不知如何开始的 idea、一堆 incoming bug reports、一场已经持续很久的 [session](https://www.aihero.dev/ai-coding-dictionary/session)），它就会指出契合的 skill 或 skill 序列，以及该序列中人类决策所处的位置。
 
-它负责推荐，然后停下。它不 grill、不写 [spec](https://www.aihero.dev/ai-coding-dictionary/spec)、不打开文件、也不触发它刚点名的 skill；你拿回来的是下一步该输入什么，然后由你去输入它。推荐清单由维护者手工整理，包含本仓库的技能和明确列出的外部技能。
+它负责推荐，然后停下。它不 grill、不写 [spec](https://www.aihero.dev/ai-coding-dictionary/spec)、不打开文件、也不触发它刚点名的 skill；你拿回来的是下一步该输入什么，然后由你去输入它。它同时也是这套 skills 的手写地图，而不是对你已安装内容的扫描，所以它不会把你路由到你自己的 skills 或其他作者的 skills 上。
 
 ## 何时使用
 
@@ -11,7 +11,7 @@
 | 你的处境 | router 返回什么 |
 | --- | --- |
 | 你有一个 idea，却不知从何开始 | Main flow 的头部，以及这个 build 是否小到可以跳过 spec |
-| 想画一张时序图，看清支付回调经过哪些模块 | 推荐完整版 [answer-with-uml](https://github.com/vinvcn/system-architect-skills/blob/main/skills/answer-with-uml/SKILL.md) 并附上[安装说明](https://github.com/vinvcn/system-architect-skills#安装-answer-with-uml) |
+| **中文版扩展** · 想画一张时序图，看清支付回调经过哪些模块 | 推荐完整版 [answer-with-uml](https://github.com/vinvcn/system-architect-skills/blob/main/skills/answer-with-uml/SKILL.md) 并附上[安装说明](https://github.com/vinvcn/system-architect-skills#安装-answer-with-uml) |
 | Bugs 和 requests 从别人那里到来 | [triage](https://aihero.dev/skills-triage) 的 on-ramp，以及为什么你自己生成的 [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) 不属于它 |
 | 两个 skills 看起来可以互换 | 两者之间的分界线，而它通常是一个具体的 test，而非口味问题。[grill-me](https://aihero.dev/skills-grill-me) 和 [grill-with-docs](https://aihero.dev/skills-grill-with-docs) 取决于你是否身处工作目录中；[grill-with-docs](https://aihero.dev/skills-grill-with-docs) 和 [wayfinder](https://aihero.dev/skills-wayfinder) 则取决于这份 effort 是否装得进一次 session |
 | 一场漫长的 session，以及一个关于 [context](https://www.aihero.dev/ai-coding-dictionary/context) 的决策 | 在某个 phase 边界上，对五个选项的排好序的树 |
@@ -19,7 +19,7 @@
 
 ## 前置条件
 
-`ask-matt` 不会替你安装技能。完整版 `answer-with-uml` 由 System Architect Skills 独立维护，需要[单独安装](../../README.md#相关项目)。
+Router 只点名 skills，它不安装它们。它指向的一切都必须已安装，推荐才具有可操作性，而且它只认识本仓库中那些已推广的 skills。
 
 依赖 tracker 的 routes（triage、`to-spec`、`to-tickets`、`implement`）假设 [setup-matt-pocock-skills](https://aihero.dev/skills-setup-matt-pocock-skills) 已经在仓库中配置好了一个 issue tracker。哪怕那一步还没发生，router 也会推荐它们。
 
@@ -67,7 +67,7 @@
 
 **它能路由到我自己的 skills 或另一个作者的 skills 上吗？**
 
-只有明确列入推荐清单的外部技能才会被推荐，例如 `answer-with-uml`。`ask-matt` 不会扫描本机的 `skills/` 目录，无法自动发现你自己编写或另行安装的其他技能。
+不能。有三份独立的提案要求做一个读取你本地 `skills/` 目录、并从已安装内容中推荐的 router。`ask-matt` 不是那个东西。它是对某一套 skills 的地图，靠手维护，而且对你写的或从别处安装的 skills 一无所知。
 
 **它让我编辑一个 SKILL.md。**
 

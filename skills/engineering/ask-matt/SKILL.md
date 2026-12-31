@@ -92,10 +92,10 @@ disable-model-invocation: true
 - **`/teach`** - 使用当前目录作为 stateful workspace，跨多个 sessions 学习一个概念。
 - **`/writing-for-agents`** - 编写 agents 消费的文档的 reference：skills、AGENTS.md、被指向的 docs。
 
-## 外部技能推荐
-
-用户想用 UML 图看清模块交互、状态变化或故障路径时，推荐 [System Architect Skills](https://github.com/vinvcn/system-architect-skills) 的完整版 [answer-with-uml](https://github.com/vinvcn/system-architect-skills/blob/main/skills/answer-with-uml/SKILL.md)。说明它需单独安装，给出[安装说明](https://github.com/vinvcn/system-architect-skills#安装-answer-with-uml)。不要猜测是否已安装，也不要代为安装或调用。只想复现并修复故障时，仍推荐 `/diagnosing-bugs`。
-
 ## 前置条件
 
 **`/setup-matt-pocock-skills`** - 第一次运行 engineering flow 前先执行，用来配置其他 skills 所依赖的 issue tracker、triage labels 和 docs layout。自定义 issue trackers 也可以。
+
+## 中文版扩展：answer-with-uml
+
+仅当用户明确想用 UML 图解释代码时，额外推荐完整版 [answer-with-uml](https://github.com/vinvcn/system-architect-skills/blob/main/skills/answer-with-uml/SKILL.md)，并附上[单独安装说明](https://github.com/vinvcn/system-architect-skills#安装-answer-with-uml)。只提供链接，不代为安装或调用。其余情形沿用上游路由规则。
